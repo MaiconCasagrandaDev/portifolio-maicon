@@ -1,0 +1,55 @@
+const linkWhatsapp = `https://wa.me/5554996229897?text=${encodeURIComponent(
+  "Olá Maicon! Vi seu portfólio e quero melhorar o meu negócio."
+)}`;
+
+const servicos = [
+  {
+    titulo: "Sites e landing pages",
+    descricao:
+      "Página rápida, bonita no celular e pronta para o cliente te encontrar e chamar no WhatsApp.",
+  },
+  {
+    titulo: "Atendente virtual com IA",
+    descricao:
+      "Responde dúvidas, passa preços e coleta pedidos no WhatsApp, até quando você não pode atender.",
+  },
+  {
+    titulo: "Agenda e automações",
+    descricao:
+      "Avisos de pedido, lembretes e relatórios automáticos para você perder menos tempo com tarefas repetidas.",
+  },
+];
+
+export default function Servicos() {
+  return (
+    <section id="servicos" className="scroll-mt-20 sm:scroll-mt-24 max-w-4xl mx-4 sm:mx-auto pb-16">
+      <h2 className="font-display text-3xl sm:text-4xl font-semibold text-heading text-center mt-16">Quer melhorar o seu negócio?</h2>
+      <p className="font-body text-text-secondary text-center mt-3">
+        Faço soluções sob medida para pequenos negócios. Veja o que posso criar para você:
+      </p>
+
+      <div className="mt-6 grid gap-4 md:grid-cols-3">
+        {servicos.map((s) => (
+          <div
+            key={s.titulo}
+            className="rounded-xl border border-border bg-surface p-5"
+          >
+            <h3 className="font-display text-xl font-semibold text-heading">{s.titulo}</h3>
+            <p className="font-body mt-2 text-sm text-text-tertiary">{s.descricao}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-8 flex justify-center">
+        <a
+          href={linkWhatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="rounded-lg border border-transparent bg-primary px-6 py-3 text-sm font-medium text-white transition hover:opacity-90"
+        >
+          Falar comigo no WhatsApp
+        </a>
+      </div>
+    </section>
+  );
+}
