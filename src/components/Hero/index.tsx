@@ -26,7 +26,7 @@ export function Hero() {
   return (
     <section
       id="inicio"
-      className="relative isolate overflow-hidden flex flex-col sm:flex-row items-center gap-8 sm:gap-24 pt-48 sm:pt-0 min-h-screen px-6 sm:px-12 bg-surface text-center sm:text-left"
+      className="relative isolate overflow-hidden flex flex-col sm:flex-row items-center gap-6 sm:gap-24 pt-28 pb-12 sm:py-0 min-h-screen px-6 sm:px-12 bg-surface text-center sm:text-left"
     >
       <div aria-hidden="true" className="manchas pointer-events-none absolute inset-0 -z-10">
         <div className="mancha-a absolute -top-16 -left-16 w-72 h-72 sm:w-[28rem] sm:h-[28rem] rounded-full bg-primary/30 blur-3xl" />
