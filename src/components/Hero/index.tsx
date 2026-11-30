@@ -54,6 +54,27 @@ export function Hero() {
           <span className="animate-pulse">|</span>
         </p>
 
+        <p className="font-body max-w-md mx-auto sm:mx-0 mt-4 text-sm sm:text-base text-text-tertiary">
+          Crio sites, sistemas e atendentes virtuais com IA para pequenos negócios.
+        </p>
+
+        <div className="flex flex-wrap justify-center sm:justify-start gap-3 mt-6 font-body">
+          <a
+            href="#projetos"
+            className="rounded-lg border border-transparent bg-primary px-5 py-2.5 text-sm font-medium text-white transition hover:opacity-90"
+          >
+            Ver projetos
+          </a>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-lg border border-border px-5 py-2.5 text-sm font-medium text-text transition-colors hover:bg-surface-alt"
+          >
+            Falar no WhatsApp
+          </a>
+        </div>
+
         <div className="flex flex-wrap justify-center sm:justify-start gap-3 mt-6 font-body text-sm">
           <a
             href="https://github.com/MaiconCasagrandaDev"
