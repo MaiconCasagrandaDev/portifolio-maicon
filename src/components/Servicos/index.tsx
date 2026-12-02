@@ -1,8 +1,23 @@
+import imagemAtendente from "../../assets/images/conversa.webp";
+
+type Exemplo = {
+  imagem: string;
+  alt: string;
+  link: string;
+  rotulo: string;
+};
+
+type Servico = {
+  titulo: string;
+  descricao: string;
+  exemplo?: Exemplo;
+};
+
 const linkWhatsapp = `https://wa.me/5554996229897?text=${encodeURIComponent(
   "Olá Maicon! Vi seu portfólio e quero melhorar o meu negócio."
 )}`;
 
-const servicos = [
+const servicos: Servico[] = [
   {
     titulo: "Sites e landing pages",
     descricao:
@@ -12,6 +27,12 @@ const servicos = [
     titulo: "Atendente virtual com IA",
     descricao:
       "Responde dúvidas, passa preços e coleta pedidos no WhatsApp, até quando você não pode atender.",
+    exemplo: {
+      imagem: imagemAtendente,
+      alt: "Conversa com o atendente virtual fazendo um pedido",
+      link: "https://atendente-digital.onrender.com/simulador",
+      rotulo: "Testar o atendente",
+    },
   },
   {
     titulo: "Agenda e automações",
@@ -32,10 +53,33 @@ export default function Servicos() {
         {servicos.map((s) => (
           <div
             key={s.titulo}
-            className="rounded-xl border border-border bg-surface p-5"
+            className="flex flex-col rounded-xl border border-border bg-surface p-5"
           >
+            {s.exemplo && (
+              <img
+                src={s.exemplo.imagem}
+                alt={s.exemplo.alt}
+                width={393}
+                height={852}
+                loading="lazy"
+                decoding="async"
+                className="mb-4 h-48 w-full rounded-lg object-cover object-top"
+              />
+            )}
+
             <h3 className="font-display text-xl font-semibold text-heading">{s.titulo}</h3>
-            <p className="font-body mt-2 text-sm text-text-tertiary">{s.descricao}</p>
+            <p className="mt-2 font-body text-sm text-text-tertiary">{s.descricao}</p>
+
+            {s.exemplo && (
+              <a
+                href={s.exemplo.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-auto pt-4 text-sm font-medium text-primary hover:underline"
+              >
+                {s.exemplo.rotulo} →
+              </a>
+            )}
           </div>
         ))}
       </div>
