@@ -5,6 +5,7 @@ type Exemplo = {
   alt: string;
   link: string;
   rotulo: string;
+  etiqueta: string;
 };
 
 type Servico = {
@@ -28,6 +29,7 @@ const servicos: Servico[] = [
     descricao:
       "Responde dúvidas, passa preços e coleta pedidos no WhatsApp, até quando você não pode atender.",
     exemplo: {
+      etiqueta: "Demo ao vivo",
       imagem: imagemAtendente,
       alt: "Conversa com o atendente virtual fazendo um pedido",
       link: "https://atendente-digital.onrender.com/simulador",
@@ -56,15 +58,26 @@ export default function Servicos() {
             className="flex flex-col rounded-xl border border-border bg-surface p-5"
           >
             {s.exemplo && (
-              <img
-                src={s.exemplo.imagem}
-                alt={s.exemplo.alt}
-                width={393}
-                height={852}
-                loading="lazy"
-                decoding="async"
-                className="mb-4 h-48 w-full rounded-lg object-cover object-top"
-              />
+              <div className="relative mb-4 h-48 overflow-hidden rounded-lg border border-border">
+                <img
+                  src={s.exemplo.imagem}
+                  alt={s.exemplo.alt}
+                  width={393}
+                  height={852}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover object-top"
+                />
+
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-linear-to-t from-surface to-transparent"
+                />
+
+                <span className="absolute bottom-2 left-2 rounded-full border border-primary/40 bg-surface/80 px-2.5 py-0.5 text-xs font-medium text-primary backdrop-blur">
+                  {s.exemplo.etiqueta}
+                </span>
+              </div>
             )}
 
             <h3 className="font-display text-xl font-semibold text-heading">{s.titulo}</h3>
