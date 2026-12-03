@@ -64,7 +64,7 @@ const servicos: Servico[] = [
 
 export default function Servicos() {
   return (
-    <section id="servicos" className="scroll-mt-20 sm:scroll-mt-24 max-w-6xl mx-4 sm:mx-auto py-8 sm:py-12">
+    <section id="servicos" className="scroll-mt-20 sm:scroll-mt-24 box-content mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-12">
       <h2 className="font-display text-3xl sm:text-4xl font-semibold text-heading text-center">Quer melhorar o seu negócio?</h2>
       <p className="font-body text-text-secondary text-center mt-3">
         Faço soluções sob medida para pequenos negócios. Veja o que posso criar para você:

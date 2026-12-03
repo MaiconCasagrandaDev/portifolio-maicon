@@ -44,7 +44,7 @@ const fatos = [
 
 export function Sobre() {
     return (
-        <div className="max-w-6xl mx-4 sm:mx-auto">
+        <div className="box-content mx-auto max-w-6xl px-4 sm:px-6">
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-heading text-center">
                 Sobre mim
             </h2>
