@@ -13,10 +13,18 @@ export function CardProjeto({
   status,
   links,
 }: Projeto) {
+  const selo = status && (
+    <span
+      className={`absolute right-3 top-3 rounded-full border bg-surface/80 px-2.5 py-1 font-mono text-xs backdrop-blur ${etiquetas[status].classe}`}
+    >
+      {etiquetas[status].texto}
+    </span>
+  );
+
   return (
     <article className="flex flex-col shrink-0 snap-start w-[88%] sm:w-[55%] md:w-[44%] lg:w-[30%] rounded-xl border border-border bg-surface overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-primary">
       {imagens && imagens.length > 0 ? (
-        <div className="flex justify-center gap-4 h-72 overflow-hidden bg-background pt-6">
+        <div className="relative flex justify-center gap-4 h-72 overflow-hidden bg-background pt-6">
           {imagens.map((src, i) => (
             <img
               key={src}
@@ -31,24 +39,17 @@ export function CardProjeto({
               }`}
             />
           ))}
+          {selo}
         </div>
       ) : (
-        <div className="h-72 w-full flex items-center justify-center bg-background font-mono text-3xl text-primary">
+        <div className="relative h-72 w-full flex items-center justify-center bg-background font-mono text-3xl text-primary">
           {"</>"}
+          {selo}
         </div>
       )}
 
       <div className="flex flex-col flex-1 gap-3 p-5">
-        <div className="flex items-start justify-between gap-2">
-          <h3 className="font-display text-lg font-semibold text-heading">{titulo}</h3>
-          {status && (
-            <span
-              className={`shrink-0 px-2 py-0.5 rounded-full border font-mono text-xs ${etiquetas[status].classe}`}
-            >
-              {etiquetas[status].texto}
-            </span>
-          )}
-        </div>
+        <h3 className="font-display text-xl font-semibold text-heading">{titulo}</h3>
 
         <p className="font-body text-sm text-text-secondary leading-relaxed">{descricao}</p>
 
@@ -62,27 +63,27 @@ export function CardProjeto({
             </span>
           ))}
         </div>
-
-        {links.length > 0 && (
-          <div className="flex flex-wrap gap-2 mt-auto pt-3">
-            {links.map((link) => (
-              <a
-                key={link.url}
-                href={link.url}
-                target="_blank"
-                rel="noreferrer"
-                className={`px-3 py-1.5 rounded-lg border font-body text-sm transition-colors ${
-                  link.destaque
-                    ? "border-primary bg-primary text-white hover:opacity-90"
-                    : "border-border text-text-secondary hover:border-primary hover:text-primary"
-                }`}
-              >
-                {link.rotulo}
-              </a>
-            ))}
-          </div>
-        )}
       </div>
+
+      {links.length > 0 && (
+        <div className="flex flex-wrap gap-2 border-t border-border px-5 py-4">
+          {links.map((link) => (
+            <a
+              key={link.url}
+              href={link.url}
+              target="_blank"
+              rel="noreferrer"
+              className={`px-3 py-1.5 rounded-lg border font-body text-sm transition-colors ${
+                link.destaque
+                  ? "border-primary bg-primary text-white hover:opacity-90"
+                  : "border-border text-text-secondary hover:border-primary hover:text-primary"
+              }`}
+            >
+              {link.rotulo}
+            </a>
+          ))}
+        </div>
+      )}
     </article>
   );
 }
