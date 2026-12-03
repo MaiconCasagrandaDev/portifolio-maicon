@@ -3,7 +3,7 @@ import { projetos } from "./projects.data";
 import { CardProjeto } from "./CardProjeto";
 
 const classeSeta =
-  "hidden md:flex absolute top-38 -translate-y-1/2 z-10 items-center justify-center w-11 h-11 rounded-full border border-border bg-surface text-heading shadow-lg shadow-black/30 transition hover:scale-105 hover:border-primary hover:bg-primary hover:text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer";
+  "pointer-events-auto hidden md:flex absolute top-38 -translate-y-1/2 z-10 items-center justify-center w-11 h-11 rounded-full border border-border bg-surface text-heading shadow-lg shadow-black/30 transition hover:scale-105 hover:border-primary hover:bg-primary hover:text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer";
 
 // Distância entre o primeiro card de um conjunto e o primeiro card do conjunto seguinte
 function larguraDoConjunto(faixa: HTMLElement, total: number) {
@@ -70,38 +70,40 @@ function Projects() {
   }
 
   return (
-    <section id="projetos" className="scroll-mt-20 sm:scroll-mt-24 pb-20">
-      <h2 className="font-display text-3xl sm:text-4xl font-semibold text-heading text-center mt-16">
+    <section id="projetos" className="scroll-mt-20 sm:scroll-mt-24 py-8 sm:py-12">
+      <h2 className="font-display text-3xl sm:text-4xl font-semibold text-heading text-center">
         Projetos
       </h2>
 
-      <div className="relative max-w-7xl mx-auto mt-10">
-        <button
-          type="button"
-          aria-label="Projetos anteriores"
-          onClick={() => rolar(-1)}
-          className={`${classeSeta} left-3`}
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <polyline points="15 18 9 12 15 6" />
-          </svg>
-        </button>
+      <div className="relative mt-10">
+        <div className="pointer-events-none absolute inset-0 mx-auto max-w-6xl">
+          <button
+            type="button"
+            aria-label="Projetos anteriores"
+            onClick={() => rolar(-1)}
+            className={`${classeSeta} left-3`}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
 
-        <button
-          type="button"
-          aria-label="Próximos projetos"
-          onClick={() => rolar(1)}
-          className={`${classeSeta} right-3`}
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <polyline points="9 18 15 12 9 6" />
-          </svg>
-        </button>
+          <button
+            type="button"
+            aria-label="Próximos projetos"
+            onClick={() => rolar(1)}
+            className={`${classeSeta} right-3`}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+        </div>
 
         <div
           ref={faixa}
           onScroll={aoRolar}
-          className="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth scroll-pl-6 px-6 pt-2 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth scroll-pl-[max(1.5rem,calc((100%_-_72rem)/2))] px-[max(1.5rem,calc((100%_-_72rem)/2))] pt-2 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {[0, 1, 2].map((copia) => (
             <div key={copia} className="contents" aria-hidden={copia !== 1}>

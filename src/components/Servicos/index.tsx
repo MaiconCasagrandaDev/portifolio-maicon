@@ -64,13 +64,13 @@ const servicos: Servico[] = [
 
 export default function Servicos() {
   return (
-    <section id="servicos" className="scroll-mt-20 sm:scroll-mt-24 max-w-4xl mx-4 sm:mx-auto pb-16">
-      <h2 className="font-display text-3xl sm:text-4xl font-semibold text-heading text-center mt-16">Quer melhorar o seu negócio?</h2>
+    <section id="servicos" className="scroll-mt-20 sm:scroll-mt-24 max-w-6xl mx-4 sm:mx-auto py-8 sm:py-12">
+      <h2 className="font-display text-3xl sm:text-4xl font-semibold text-heading text-center">Quer melhorar o seu negócio?</h2>
       <p className="font-body text-text-secondary text-center mt-3">
         Faço soluções sob medida para pequenos negócios. Veja o que posso criar para você:
       </p>
 
-      <div className="mt-6 grid gap-4 md:grid-cols-3">
+      <div className="mt-10 grid gap-4 md:grid-cols-3">
         {servicos.map((s) => (
           <div
             key={s.titulo}

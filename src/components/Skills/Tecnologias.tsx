@@ -44,8 +44,8 @@ const areas = [
 
 export function Tecnologias() {
     return (
-        <div className="max-w-4xl mx-4 sm:mx-auto">
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-heading text-center mt-16">
+        <div className="max-w-6xl mx-4 sm:mx-auto mt-16 sm:mt-24">
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-heading text-center">
                 Tecnologias
             </h2>
 
