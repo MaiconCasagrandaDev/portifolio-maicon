@@ -1,11 +1,10 @@
 import imagemAtendente from "../../assets/images/conversa.webp";
+import imagemSite from "../../assets/images/landing-colono-burger.webp";
 
 type Exemplo = {
   imagem: string;
   alt: string;
   link: string;
-  rotulo: string;
-  etiqueta: string;
 };
 
 type Servico = {
@@ -13,6 +12,23 @@ type Servico = {
   descricao: string;
   exemplo?: Exemplo;
 };
+
+const IconeOlho = () => (
+  <svg
+    width="14"
+    height="14"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+    <circle cx="12" cy="12" r="3" />
+  </svg>
+);
 
 const linkWhatsapp = `https://wa.me/5554996229897?text=${encodeURIComponent(
   "Olá Maicon! Vi seu portfólio e quero melhorar o meu negócio."
@@ -23,17 +39,20 @@ const servicos: Servico[] = [
     titulo: "Sites e landing pages",
     descricao:
       "Página rápida, bonita no celular e pronta para o cliente te encontrar e chamar no WhatsApp.",
+    exemplo: {
+      imagem: imagemSite,
+      alt: "Landing page da hamburgueria Colono Burger",
+      link: "https://colono-burger.vercel.app/",
+    },
   },
   {
     titulo: "Atendente virtual com IA",
     descricao:
       "Responde dúvidas, passa preços e coleta pedidos no WhatsApp, até quando você não pode atender.",
     exemplo: {
-      etiqueta: "Demo ao vivo",
       imagem: imagemAtendente,
-      alt: "Conversa com o atendente virtual fazendo um pedido",
+      alt: "Conversa do atendente virtual no WhatsApp",
       link: "https://atendente-digital.onrender.com/simulador",
-      rotulo: "Testar o atendente",
     },
   },
   {
@@ -55,42 +74,40 @@ export default function Servicos() {
         {servicos.map((s) => (
           <div
             key={s.titulo}
-            className="flex flex-col rounded-xl border border-border bg-surface p-5"
+            className="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-surface transition hover:border-primary/50"
           >
             {s.exemplo && (
-              <div className="relative mb-4 h-48 overflow-hidden rounded-lg border border-border">
+              <div className="relative aspect-[2/1] overflow-hidden">
                 <img
                   src={s.exemplo.imagem}
                   alt={s.exemplo.alt}
-                  width={393}
-                  height={852}
+                  width={800}
+                  height={400}
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover object-top"
+                  className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
                 />
-
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-linear-to-t from-surface to-transparent"
-                />
-
-                <span className="absolute bottom-2 left-2 rounded-full border border-primary/40 bg-surface/80 px-2.5 py-0.5 text-xs font-medium text-primary backdrop-blur">
-                  {s.exemplo.etiqueta}
+                <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-surface/80 px-2.5 py-1 text-xs font-medium text-primary backdrop-blur">
+                  <IconeOlho />
+                  Exemplo clicável
                 </span>
               </div>
             )}
 
-            <h3 className="font-display text-xl font-semibold text-heading">{s.titulo}</h3>
-            <p className="mt-2 font-body text-sm text-text-tertiary">{s.descricao}</p>
+            <div className="flex flex-1 flex-col p-5">
+              <h3 className="font-display text-xl font-semibold text-heading">{s.titulo}</h3>
+              <p className="mt-2 font-body text-sm text-text-tertiary">{s.descricao}</p>
+            </div>
 
             {s.exemplo && (
               <a
                 href={s.exemplo.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-auto pt-4 text-sm font-medium text-primary hover:underline"
+                className="flex items-center justify-between border-t border-border px-5 py-3 text-sm font-medium text-primary after:absolute after:inset-0"
               >
-                {s.exemplo.rotulo} →
+                Ver exemplo
+                <span aria-hidden="true">→</span>
               </a>
             )}
           </div>
