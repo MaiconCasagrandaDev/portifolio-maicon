@@ -9,7 +9,7 @@ const classeBotao =
 const links = [
   { href: "#inicio", rotulo: "Início" },
   { href: "#skills", rotulo: "Skills" },
-  { href: "#servicos", rotulo: "Serviços" },
+  { href: "#servicos", rotulo: "Negócios" },
   { href: "#projetos", rotulo: "Projetos" },
   { href: "#contato", rotulo: "Contato" },
 ];
