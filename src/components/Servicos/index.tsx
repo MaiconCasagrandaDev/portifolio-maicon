@@ -1,4 +1,4 @@
-import imagemAtendente from "../../assets/images/conversa.webp";
+import imagemAtendente from "../../assets/images/atendente-conversa-painel.webp";
 import imagemSite from "../../assets/images/landing-colono-burger.webp";
 
 type Exemplo = {
