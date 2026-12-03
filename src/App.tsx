@@ -9,8 +9,8 @@ function App() {
     <>
       <Hero />
       <Skills />
-      <Projects/>
       <Servicos />
+      <Projects/>
     </>
   )
 }
