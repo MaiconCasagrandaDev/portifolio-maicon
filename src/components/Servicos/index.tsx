@@ -1,8 +1,10 @@
-import type { PointerEvent, ReactNode } from "react";
+import type { ReactNode } from "react";
 import imagemSite from "../../assets/images/landing-colono-burger.webp";
 import imagemAtendente from "../../assets/images/atendente-conversa-painel.webp";
 import { IconWhatsapp } from "../Hero/icons";
 import { classeBotaoPrimario, linkWhatsapp } from "../ui/botao";
+import { IconeLinkExterno } from "../ui/icones";
+import { seguirMouse } from "../ui/spotlight";
 import { DiagramaAutomacao } from "./DiagramaAutomacao";
 
 type Servico = {
@@ -12,23 +14,6 @@ type Servico = {
   // Com link, o card inteiro vira clicável e mostra "Ver exemplo"
   link?: string;
 };
-
-const IconeLinkExterno = () => (
-  <svg
-    width="16"
-    height="16"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-    className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
-  >
-    <path d="M7 17 17 7M8 7h9v9" />
-  </svg>
-);
 
 const servicos: Servico[] = [
   {
@@ -82,15 +67,6 @@ const servicos: Servico[] = [
 // Card com link: sobe 2px e destaca a borda no hover; o contorno de foco aparece no card inteiro
 const classeCardComLink =
   "hover:-translate-y-0.5 hover:border-text-tertiary has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-primary motion-reduce:hover:translate-y-0";
-
-// Passa a posição do mouse para o CSS da luz (.spotlight), sem re-renderizar o React
-function seguirMouse(e: PointerEvent<HTMLElement>) {
-  if (e.pointerType !== "mouse") return;
-  const card = e.currentTarget;
-  const caixa = card.getBoundingClientRect();
-  card.style.setProperty("--x", `${e.clientX - caixa.left}px`);
-  card.style.setProperty("--y", `${e.clientY - caixa.top}px`);
-}
 
 const whatsappServicos = linkWhatsapp("Olá Maicon! Vi seu portfólio e quero melhorar o meu negócio.");
 
