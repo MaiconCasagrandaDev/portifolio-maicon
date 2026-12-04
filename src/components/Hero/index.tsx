@@ -2,14 +2,9 @@ import type { CSSProperties } from "react";
 import { useDigitando } from "../../hooks/useDigitando";
 import minhaFoto from "../../assets/images/minha-foto.jpeg";
 import { IconPin, IconWhatsapp } from "./icons";
+import { classeBotaoPrimario, classeBotaoSecundario, linkWhatsapp } from "../ui/botao";
 
-const linkWhatsapp = `https://wa.me/5554996229897?text=${encodeURIComponent(
-  "Olá Maicon! Vi seu portfólio e gostaria de conversar."
-)}`;
-
-// Base comum aos dois botões: mesma altura, raio de 4px, hover que escurece e clique que afunda 1px
-const classeBotaoBase =
-  "group inline-flex h-12 items-center justify-center gap-2 rounded-btn border px-6 text-sm font-semibold transition-[background-color,border-color,transform] duration-150 active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:active:translate-y-0";
+const whatsappHero = linkWhatsapp("Olá Maicon! Vi seu portfólio e gostaria de conversar.");
 
 const IconSeta = () => (
   <svg
@@ -86,15 +81,15 @@ export function Hero() {
         </p>
 
         <div style={atraso(5)} className="entrada pt-2 sm:pt-4 mx-auto flex w-full max-w-xs flex-col gap-3 font-body sm:mx-0 sm:w-auto sm:max-w-none sm:flex-row">
-          <a href="#servicos" className={`${classeBotaoBase} border-transparent bg-button text-white hover:bg-button-hover`}>
+          <a href="#servicos" className={classeBotaoPrimario}>
             Ver serviços
             <IconSeta />
           </a>
           <a
-            href={linkWhatsapp}
+            href={whatsappHero}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${classeBotaoBase} border-border-alt text-heading hover:border-text-tertiary hover:bg-surface-alt`}
+            className={classeBotaoSecundario}
           >
             <IconWhatsapp />
             Falar no WhatsApp

@@ -35,6 +35,8 @@
 
   /* Raio único dos botões (gera a classe rounded-btn) */
   --radius-btn: 4px;
+  /* Raio único dos cards (gera a classe rounded-card) */
+  --radius-card: 4px;
 
   --color-error: hsl(0, 70%, 55%);
   --color-success: hsl(160, 70%, 50%);
