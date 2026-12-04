@@ -1,20 +1,16 @@
-import type { ReactNode } from "react";
-import imagemAtendente from "../../assets/images/atendente-conversa-painel.webp";
+import type { PointerEvent, ReactNode } from "react";
 import imagemSite from "../../assets/images/landing-colono-burger.webp";
+import imagemAtendente from "../../assets/images/atendente-conversa-painel.webp";
 import { IconWhatsapp } from "../Hero/icons";
 import { classeBotaoPrimario, linkWhatsapp } from "../ui/botao";
-
-type Exemplo = {
-  imagem: string;
-  alt: string;
-  link: string;
-};
+import { DiagramaAutomacao } from "./DiagramaAutomacao";
 
 type Servico = {
   titulo: string;
   descricao: string;
-  exemplo?: Exemplo;
-  visual?: ReactNode;
+  visual: ReactNode;
+  // Com link, o card inteiro vira clicável e mostra "Ver exemplo"
+  link?: string;
 };
 
 const IconeLinkExterno = () => (
@@ -34,86 +30,67 @@ const IconeLinkExterno = () => (
   </svg>
 );
 
-// Diagrama do terceiro serviço, no lugar de uma imagem: um pedido entra, a automação distribui
-const DiagramaAutomacao = () => {
-  const saidas = [
-    { y: 28, texto: "Aviso" },
-    { y: 84, texto: "Lembrete" },
-    { y: 140, texto: "Relatório" },
-  ];
-
-  return (
-    <svg
-      viewBox="0 0 400 200"
-      role="img"
-      aria-label="Um novo pedido passa pela automação, que envia aviso, lembrete e relatório"
-      className="h-full w-full font-body"
-    >
-      {/* Linhas */}
-      <g className="fill-none stroke-border-alt" strokeWidth="1.5">
-        <path d="M112 100H152" />
-        {saidas.map((s) => (
-          <path key={s.texto} d={`M248 100C268 100 268 ${s.y + 16} 288 ${s.y + 16}`} />
-        ))}
-      </g>
-
-      {/* Entrada */}
-      <rect x="16" y="80" width="96" height="40" rx="4" className="fill-surface stroke-border-alt" />
-      <text x="64" y="105" textAnchor="middle" fontSize="14" className="fill-heading">
-        Novo pedido
-      </text>
-
-      {/* Automação, em destaque */}
-      <rect x="152" y="74" width="96" height="52" rx="4" className="fill-primary/15 stroke-primary" />
-      <text x="200" y="105" textAnchor="middle" fontSize="14" fontWeight="600" className="fill-heading">
-        Automação
-      </text>
-
-      {/* Saídas */}
-      {saidas.map((s) => (
-        <g key={s.texto}>
-          <rect x="288" y={s.y} width="96" height="32" rx="4" className="fill-surface stroke-border-alt" />
-          <text x="336" y={s.y + 21} textAnchor="middle" fontSize="14" className="fill-text-secondary">
-            {s.texto}
-          </text>
-        </g>
-      ))}
-    </svg>
-  );
-};
-
 const servicos: Servico[] = [
   {
     titulo: "Sites e landing pages",
     descricao:
       "Página rápida, bonita no celular e pronta para o cliente te encontrar e chamar no WhatsApp.",
-    exemplo: {
-      imagem: imagemSite,
-      alt: "Landing page da hamburgueria Colono Burger",
-      link: "https://colono-burger.vercel.app/",
-    },
+    link: "https://colono-burger.vercel.app/",
+    visual: (
+      <img
+        src={imagemSite}
+        alt="Landing page da hamburgueria Colono Burger"
+        width={800}
+        height={400}
+        loading="lazy"
+        decoding="async"
+        className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+      />
+    ),
   },
   {
     titulo: "Atendente virtual com IA",
     descricao:
       "Responde dúvidas, passa preços e coleta pedidos no WhatsApp, até quando você não pode atender.",
-    exemplo: {
-      imagem: imagemAtendente,
-      alt: "Conversa do atendente virtual no WhatsApp",
-      link: "https://atendente-digital.onrender.com/simulador",
-    },
+    link: "https://atendente-digital.onrender.com/simulador",
+    visual: (
+      <img
+        src={imagemAtendente}
+        alt="Conversa do atendente virtual no WhatsApp"
+        width={800}
+        height={400}
+        loading="lazy"
+        decoding="async"
+        className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+      />
+    ),
   },
+  // TODO: provisório. Trocar o diagrama por um projeto real de agenda/automação
+  // (uma imagem em `visual` e o `link` do projeto, como nos cards acima) quando ele existir.
   {
     titulo: "Agenda e automações",
     descricao:
       "Avisos de pedido, lembretes e relatórios automáticos para você perder menos tempo com tarefas repetidas.",
-    visual: <DiagramaAutomacao />,
+    visual: (
+      <div className="h-full w-full p-3">
+        <DiagramaAutomacao />
+      </div>
+    ),
   },
 ];
 
 // Card com link: sobe 2px e destaca a borda no hover; o contorno de foco aparece no card inteiro
 const classeCardComLink =
   "hover:-translate-y-0.5 hover:border-text-tertiary has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-primary motion-reduce:hover:translate-y-0";
+
+// Passa a posição do mouse para o CSS da luz (.spotlight), sem re-renderizar o React
+function seguirMouse(e: PointerEvent<HTMLElement>) {
+  if (e.pointerType !== "mouse") return;
+  const card = e.currentTarget;
+  const caixa = card.getBoundingClientRect();
+  card.style.setProperty("--x", `${e.clientX - caixa.left}px`);
+  card.style.setProperty("--y", `${e.clientY - caixa.top}px`);
+}
 
 const whatsappServicos = linkWhatsapp("Olá Maicon! Vi seu portfólio e quero melhorar o meu negócio.");
 
@@ -131,24 +108,19 @@ export default function Servicos() {
         {servicos.map((s) => (
           <article
             key={s.titulo}
-            className={`group relative flex flex-col overflow-hidden rounded-card border border-border bg-surface transition-[transform,border-color] duration-150 motion-reduce:transition-none ${
-              s.exemplo ? classeCardComLink : ""
+            onPointerMove={seguirMouse}
+            className={`spotlight group relative flex flex-col overflow-hidden rounded-card border border-border bg-surface transition-[transform,border-color] duration-150 motion-reduce:transition-none ${
+              s.link ? classeCardComLink : ""
             }`}
           >
-            <div className="relative aspect-[2/1] overflow-hidden border-b border-border bg-background">
-              {s.exemplo ? (
-                <img
-                  src={s.exemplo.imagem}
-                  alt={s.exemplo.alt}
-                  width={800}
-                  height={400}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                />
-              ) : (
-                <div className="h-full w-full p-3">{s.visual}</div>
-              )}
+            {/* Barra azul que cresce da esquerda para a direita no topo do card */}
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 z-2 h-0.5 origin-left scale-x-0 bg-primary transition-transform duration-300 ease-out group-hover:scale-x-100 motion-reduce:transition-none"
+            />
+
+            <div className="relative aspect-2/1 overflow-hidden border-b border-border bg-background">
+              {s.visual}
             </div>
 
             <div className="flex flex-1 flex-col p-5">
@@ -156,9 +128,9 @@ export default function Servicos() {
               <p className="mt-2 font-body text-base text-text-secondary text-pretty">{s.descricao}</p>
             </div>
 
-            {s.exemplo && (
+            {s.link && (
               <a
-                href={s.exemplo.link}
+                href={s.link}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-between border-t border-border px-5 py-3 font-body text-sm font-medium text-link focus-visible:outline-none after:absolute after:inset-0"
