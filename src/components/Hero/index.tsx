@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { useDigitando } from "../../hooks/useDigitando";
 import minhaFoto from "../../assets/images/minha-foto.jpeg";
 import { IconPin, IconWhatsapp } from "./icons";
@@ -26,6 +27,9 @@ const IconSeta = () => (
     <path d="M12 5v14M6 13l6 6 6-6" />
   </svg>
 );
+
+// Atraso da entrada de cada item do hero, em sequência de 70ms
+const atraso = (ordem: number) => ({ "--atraso": `${ordem * 70}ms` }) as CSSProperties;
 
 const frases = [
   "Desenvolvedor web",
@@ -56,18 +60,19 @@ export function Hero() {
         height={1024}
         fetchPriority="high"
         decoding="async"
-        className="size-40 sm:size-64 shrink-0 rounded-full border border-border object-cover"
+        className="entrada size-40 sm:size-64 shrink-0 rounded-full border border-border object-cover"
       />
 
+      {/* Itens entram em sequência, 70ms um depois do outro */}
       <div className="flex flex-col items-center sm:items-start gap-3 sm:gap-6">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-xs sm:text-sm font-body text-text-secondary">
+        <span style={atraso(1)} className="entrada inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-xs sm:text-sm font-body text-text-secondary">
           <IconPin />
           Bento Gonçalves, RS
         </span>
-        <h1 className="font-display text-3xl sm:text-5xl font-semibold text-heading">
+        <h1 style={atraso(2)} className="entrada font-display text-3xl sm:text-5xl font-semibold text-heading">
           Maicon Casagranda
         </h1>
-        <p className="font-body text-lg sm:text-xl text-text-secondary">
+        <p style={atraso(3)} className="entrada font-body text-lg sm:text-xl text-text-secondary">
           {/* Leitor de tela lê a lista inteira uma vez, em vez das letras mudando */}
           <span className="sr-only">{frases.join(", ")}</span>
           <span aria-hidden="true">
@@ -76,11 +81,11 @@ export function Hero() {
           </span>
         </p>
 
-        <p className="font-body max-w-md mx-auto sm:mx-0 text-sm sm:text-base text-text-tertiary">
+        <p style={atraso(4)} className="entrada font-body max-w-md mx-auto sm:mx-0 text-sm sm:text-base text-text-tertiary">
           Crio sites, sistemas e atendentes virtuais com IA para pequenos negócios.
         </p>
 
-        <div className="pt-2 sm:pt-4 mx-auto flex w-full max-w-xs flex-col gap-3 font-body sm:mx-0 sm:w-auto sm:max-w-none sm:flex-row">
+        <div style={atraso(5)} className="entrada pt-2 sm:pt-4 mx-auto flex w-full max-w-xs flex-col gap-3 font-body sm:mx-0 sm:w-auto sm:max-w-none sm:flex-row">
           <a href="#servicos" className={`${classeBotaoBase} border-transparent bg-button text-white hover:bg-button-hover`}>
             Ver serviços
             <IconSeta />

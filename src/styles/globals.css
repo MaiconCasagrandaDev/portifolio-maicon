@@ -134,6 +134,37 @@ body {
   color: var(--color-text);
 }
 
+/* Entrada do hero: cada item sobe 8px e aparece, uma vez, ao carregar.
+   O atraso de cada um vem de --atraso (em sequência). */
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.entrada {
+  animation: entrar 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--atraso, 0ms);
+}
+
+/* Palavras que acendem conforme a rolagem. O JS só muda --progresso (0 a 1) no container;
+   cada palavra calcula a própria opacidade pela sua posição (--i) no total (--total). */
+.palavra {
+  opacity: clamp(0.2, calc(var(--progresso, 0) * var(--total) - var(--i) + 1), 1);
+  transition: opacity 150ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entrada {
+    animation: none;
+  }
+  .palavra {
+    opacity: 1;
+    transition: none;
+  }
+}
+
 [data-theme="light"] .manchas {
   opacity: 0.8;
 }

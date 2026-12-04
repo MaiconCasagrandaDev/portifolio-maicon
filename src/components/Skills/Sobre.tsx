@@ -1,3 +1,10 @@
+import { TextoQueAcende } from "./TextoQueAcende";
+
+const paragrafos = [
+    "Oi, eu sou o Maicon, de Bento Gonçalves (RS). Vim da indústria, onde passei mais de quatro anos. Foi lá que aprendi a me comunicar, me organizar e resolver problemas, e é isso que levo para o desenvolvimento.",
+    "Construo interfaces com React e TypeScript e também desenvolvo APIs com Node.js, Express, Prisma e PostgreSQL, como nos meus projetos de agendamento e de atendimento pelo WhatsApp. Fiz ainda um jogo mobile em Flutter, em equipe, na faculdade. Também pratico Python e automações.",
+];
+
 // "Local" saiu daqui: a cidade já aparece no hero e no rodapé
 const fatos = [
     { rotulo: "Formação", valor: "Análise e Desenvolvimento de Sistemas, UCS" },
@@ -13,26 +20,17 @@ export function Sobre() {
             </h2>
 
             <div className="mt-10 grid gap-8 md:grid-cols-[3fr_2fr] md:gap-16 items-start">
-                <div className="space-y-4">
-                    <p className="font-body text-base sm:text-lg text-text-secondary leading-relaxed text-pretty">
-                        Oi, eu sou o Maicon, de Bento Gonçalves (RS). Vim da indústria, onde
-                        passei mais de quatro anos. Foi lá que aprendi a me comunicar, me organizar e
-                        resolver problemas, e é isso que levo para o desenvolvimento.
-                    </p>
+                {/* O "momento" do site: as palavras acendem conforme a rolagem */}
+                <TextoQueAcende
+                    paragrafos={paragrafos}
+                    classeParagrafo="font-body text-base sm:text-lg text-text-secondary leading-relaxed text-pretty"
+                />
 
-                    <p className="font-body text-base sm:text-lg text-text-secondary leading-relaxed text-pretty">
-                        Construo interfaces com React e TypeScript e também desenvolvo APIs com
-                        Node.js, Express, Prisma e PostgreSQL, como nos meus projetos de
-                        agendamento e de atendimento pelo WhatsApp. Fiz ainda um jogo mobile em
-                        Flutter, em equipe, na faculdade. Também pratico Python e automações.
-                    </p>
-                </div>
-
-                {/* Fatos em lista simples, separados por linhas finas, sem caixas */}
+                {/* Fatos em lista simples, separados por linhas finas; o rótulo fica azul no hover */}
                 <dl className="divide-y divide-border border-y border-border">
                     {fatos.map((fato) => (
-                        <div key={fato.rotulo} className="py-4">
-                            <dt className="font-body text-sm text-text-tertiary">{fato.rotulo}</dt>
+                        <div key={fato.rotulo} className="group py-4">
+                            <dt className="font-body text-sm text-text-tertiary transition-colors duration-150 group-hover:text-primary motion-reduce:transition-none">{fato.rotulo}</dt>
                             <dd className="mt-1 font-body text-base text-heading">{fato.valor}</dd>
                         </div>
                     ))}

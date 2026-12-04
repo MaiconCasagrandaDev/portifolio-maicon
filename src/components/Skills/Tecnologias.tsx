@@ -133,7 +133,7 @@ export function Tecnologias() {
                                     <li
                                         key={item.nome}
                                         translate="no"
-                                        className="inline-flex h-10 items-center gap-2 rounded-btn border border-border bg-surface px-3 font-body text-sm text-heading"
+                                        className="inline-flex h-10 items-center gap-2 rounded-btn border border-border bg-surface px-3 font-body text-sm text-heading transition-[transform,border-color] duration-150 hover:-translate-y-0.5 hover:border-text-tertiary motion-reduce:transition-none motion-reduce:hover:translate-y-0"
                                     >
                                         {item.icone && <Logo icone={item.icone} />}
                                         {item.nome}
