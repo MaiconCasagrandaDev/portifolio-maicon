@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0d1016" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="description" content="Portfólio de Maicon Casagranda, desenvolvedor em formação (ADS/UCS). Sites, sistemas e atendentes virtuais com IA para pequenos negócios." />
     <meta property="og:type" content="website" />
@@ -28,6 +29,9 @@
           }
         } catch (e) {}
         document.documentElement.setAttribute("data-theme", tema);
+        if (tema === "light") {
+          document.querySelector('meta[name="theme-color"]').setAttribute("content", "#e9edf1");
+        }
       })();
     </script>
   </head>
