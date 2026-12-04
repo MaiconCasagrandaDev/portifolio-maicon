@@ -92,7 +92,7 @@ function BotaoCopiarEmail() {
 export function Footer() {
   return (
     <footer id="contato" className="scroll-mt-16 border-t border-border bg-surface font-body">
-      <div className="box-content mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 sm:py-24 md:grid-cols-2 md:gap-16">
+      <div className="box-content mx-auto grid max-w-6xl grid-cols-1 gap-12 px-4 py-16 sm:px-6 sm:py-24 md:grid-cols-2 md:gap-16">
         {/* Esquerda: chamada e botões */}
         <div>
           <h2 className="font-display text-4xl sm:text-5xl font-semibold text-heading text-balance">
@@ -112,19 +112,20 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Direita: contatos em linhas grandes, fáceis de tocar */}
-        <ul className="divide-y divide-border border-y border-border">
+        {/* Direita: contatos em linhas grandes, fáceis de tocar.
+            min-w-0 deixa a coluna encolher, para o e-mail cortar com "…" em vez de vazar da tela */}
+        <ul className="min-w-0 divide-y divide-border border-y border-border">
           {contatos.map((c) => (
             <li key={c.rotulo}>
               <a
                 href={c.href}
                 {...(c.externo ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className={`group flex min-h-14 items-center gap-4 py-3 transition-colors ${classeFoco}`}
+                className={`group flex min-h-14 items-center gap-3 py-3 sm:gap-4 transition-colors ${classeFoco}`}
               >
-                <span className="text-text-tertiary transition-colors group-hover:text-primary [&_svg]:size-[18px]">
+                <span className="text-text-tertiary transition-colors group-hover:text-primary [&_svg]:size-4.5">
                   {c.icone}
                 </span>
-                <span className="w-24 shrink-0 font-medium text-heading">{c.rotulo}</span>
+                <span className="w-20 shrink-0 font-medium text-heading sm:w-24">{c.rotulo}</span>
                 <span className="min-w-0 flex-1 truncate text-sm text-text-secondary transition-colors group-hover:text-heading">
                   {c.valor}
                 </span>
@@ -144,11 +145,15 @@ export function Footer() {
 
       {/* Barra final */}
       <div className="border-t border-border">
-        <div className="box-content mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-4 text-sm text-text-tertiary sm:px-6">
-          <p>© {new Date().getFullYear()} Maicon Casagranda · Bento Gonçalves, RS</p>
+        {/* Sempre numa linha só: no celular a letra diminui e a cidade some (ela já está no hero) */}
+        <div className="box-content mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2 text-xs text-text-tertiary sm:gap-6 sm:px-6 sm:py-4 sm:text-sm">
+          <p className="min-w-0 truncate">
+            © {new Date().getFullYear()} Maicon Casagranda
+            <span className="hidden sm:inline"> · Bento Gonçalves, RS</span>
+          </p>
           <a
             href="#inicio"
-            className={`group inline-flex min-h-11 items-center gap-1.5 transition-colors hover:text-heading ${classeFoco}`}
+            className={`group inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap transition-colors hover:text-heading ${classeFoco}`}
           >
             Voltar ao topo
             <span aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 motion-reduce:transition-none">
