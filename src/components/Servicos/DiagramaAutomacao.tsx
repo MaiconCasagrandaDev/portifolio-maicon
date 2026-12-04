@@ -12,23 +12,17 @@ const saidas = [
 const caminhoEntrada = "M112 100H152";
 const caminhoSaida = (y: number) => `M248 100C268 100 268 ${y + 16} 288 ${y + 16}`;
 
-// Um pedido entra, a automação distribui. Pulsos de luz correm pelas linhas:
-// uma vez quando o card aparece e em repetição enquanto o mouse está em cima.
+// Um pedido entra, a automação distribui. Pulsos de luz correm pelas linhas em loop
+// enquanto o card está na tela (no celular também); fora da tela a animação pausa.
 export function DiagramaAutomacao() {
-  const [rodada, setRodada] = useState(0);
-  const [hover, setHover] = useState(false);
+  const [naTela, setNaTela] = useState(false);
 
   const ref = useCardAtivo<SVGSVGElement>({
-    aoAparecer: () => setRodada((r) => r + 1),
-    aoEntrar: () => {
-      setHover(true);
-      setRodada((r) => r + 1);
-    },
-    aoSair: () => setHover(false),
+    aoAparecer: () => setNaTela(true),
+    aoSumir: () => setNaTela(false),
   });
 
-  // A chave "rodada" recria os pulsos, o que reinicia a animação do começo
-  const classePulso = hover ? "pulso pulso-repetir" : "pulso";
+  const classePulso = `pulso pulso-repetir ${naTela ? "" : "pulso-pausado"}`;
 
   return (
     <svg
@@ -47,14 +41,12 @@ export function DiagramaAutomacao() {
       </g>
 
       {/* Pulsos: um traço curto que percorre cada linha */}
-      {rodada > 0 && (
-        <g key={rodada} className="fill-none stroke-primary" strokeWidth="3" strokeLinecap="round">
-          <path d={caminhoEntrada} pathLength={100} className={`${classePulso} pulso-entrada`} />
-          {saidas.map((s) => (
-            <path key={s.texto} d={caminhoSaida(s.y)} pathLength={100} className={`${classePulso} pulso-saida`} />
-          ))}
-        </g>
-      )}
+      <g className="fill-none stroke-primary" strokeWidth="3" strokeLinecap="round">
+        <path d={caminhoEntrada} pathLength={100} className={`${classePulso} pulso-entrada`} />
+        {saidas.map((s) => (
+          <path key={s.texto} d={caminhoSaida(s.y)} pathLength={100} className={`${classePulso} pulso-saida`} />
+        ))}
+      </g>
 
       {/* Entrada */}
       <rect x="16" y="80" width="96" height="40" rx="4" className="fill-surface stroke-border-alt" />

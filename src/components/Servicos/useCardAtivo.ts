@@ -2,17 +2,15 @@ import { useEffect, useRef } from "react";
 
 type Eventos = {
   aoAparecer?: () => void;
-  aoEntrar?: () => void;
-  aoSair?: () => void;
+  aoSumir?: () => void;
 };
 
-// Avisa quando o visual aparece na tela (uma vez) e quando o mouse entra ou sai do card que o contém.
-// O hover é lido no <article> inteiro, porque o link do card cobre tudo por cima.
+// Avisa toda vez que o visual entra ou sai da tela.
 export function useCardAtivo<T extends HTMLElement | SVGSVGElement>(eventos: Eventos) {
   const ref = useRef<T>(null);
   const eventosRef = useRef(eventos);
 
-  // Mantém sempre as funções mais recentes, sem reinstalar os observadores
+  // Mantém sempre as funções mais recentes, sem reinstalar o observador
   useEffect(() => {
     eventosRef.current = eventos;
   });
@@ -23,31 +21,15 @@ export function useCardAtivo<T extends HTMLElement | SVGSVGElement>(eventos: Eve
 
     const observador = new IntersectionObserver(
       ([entrada]) => {
-        if (entrada.isIntersecting) {
-          eventosRef.current.aoAparecer?.();
-          observador.disconnect();
-        }
+        if (entrada.isIntersecting) eventosRef.current.aoAparecer?.();
+        else eventosRef.current.aoSumir?.();
       },
-      { threshold: 0.6 },
+      { threshold: 0.3 },
     );
     observador.observe(el);
 
-    const card = el.closest("article") ?? el;
-    const entrar = () => eventosRef.current.aoEntrar?.();
-    const sair = () => eventosRef.current.aoSair?.();
-    card.addEventListener("mouseenter", entrar);
-    card.addEventListener("mouseleave", sair);
-
-    return () => {
-      observador.disconnect();
-      card.removeEventListener("mouseenter", entrar);
-      card.removeEventListener("mouseleave", sair);
-    };
+    return () => observador.disconnect();
   }, []);
 
   return ref;
-}
-
-export function querMenosMovimento() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
