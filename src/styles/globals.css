@@ -157,9 +157,101 @@ body {
   transition: opacity 150ms linear;
 }
 
+/* Luz que segue o mouse nos cards (--x e --y vêm do JS, em px dentro do card).
+   ::before é o brilho suave no fundo; ::after acende só a borda perto do cursor. */
+.spotlight::before,
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.spotlight::before {
+  background: radial-gradient(
+    320px circle at var(--x, 50%) var(--y, 50%),
+    color-mix(in oklab, var(--color-primary) 10%, transparent),
+    transparent 70%
+  );
+}
+
+.spotlight::after {
+  padding: 1px;
+  background: radial-gradient(
+    220px circle at var(--x, 50%) var(--y, 50%),
+    var(--color-primary),
+    transparent 70%
+  );
+  /* Recorta o miolo: sobra só a moldura de 1px */
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+.spotlight:hover::before,
+.spotlight:hover::after {
+  opacity: 1;
+}
+
+/* Em telas de toque não existe cursor para seguir */
+@media (hover: none) {
+  .spotlight::before,
+  .spotlight::after {
+    display: none;
+  }
+}
+
+/* Pulsos do diagrama de automação: um traço de 8% do caminho que corre de ponta a ponta.
+   Fora da animação ele fica escondido antes do início ou depois do fim da linha. */
+.pulso {
+  stroke-dasharray: 8 100;
+  stroke-dashoffset: 8;
+  animation-duration: 2.4s;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: both;
+}
+.pulso-repetir {
+  animation-iteration-count: infinite;
+}
+.pulso-entrada {
+  animation-name: pulso-entrada;
+}
+.pulso-saida {
+  animation-name: pulso-saida;
+}
+
+@keyframes pulso-entrada {
+  0% {
+    stroke-dashoffset: 8;
+  }
+  35%,
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes pulso-saida {
+  0%,
+  35% {
+    stroke-dashoffset: 8;
+  }
+  80%,
+  100% {
+    stroke-dashoffset: -100;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .entrada {
     animation: none;
+  }
+  .pulso {
+    animation: none;
+    opacity: 0;
   }
   .palavra {
     opacity: 1;
