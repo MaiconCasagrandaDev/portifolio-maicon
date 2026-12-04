@@ -1,82 +1,146 @@
-const areas = [
+import {
+    siHtml5,
+    siCss,
+    siJavascript,
+    siTypescript,
+    siReact,
+    siReactrouter,
+    siTailwindcss,
+    siReactquery,
+    siSocketdotio,
+    siFlutter,
+    siDart,
+    siNodedotjs,
+    siExpress,
+    siPostgresql,
+    siPrisma,
+    siZod,
+    siPython,
+    siGooglegemini,
+    siWhatsapp,
+    siGit,
+    siGithub,
+    siVercel,
+    siRender,
+    type SimpleIcon,
+} from "simple-icons";
+
+type Tecnologia = { nome: string; icone?: SimpleIcon };
+
+const areas: { titulo: string; descricao: string; itens: Tecnologia[] }[] = [
     {
         titulo: "Front-end",
         descricao: "Interfaces rápidas e responsivas",
         itens: [
-            { nome: "HTML, CSS e JavaScript", descricao: "Estrutura, estilo e interatividade" },
-            { nome: "React", descricao: "Componentes e interfaces dinâmicas" },
-            { nome: "TypeScript", descricao: "Código tipado e mais seguro" },
-            { nome: "Tailwind CSS", descricao: "Estilo responsivo e tema claro/escuro" },
-            { nome: "React Router", descricao: "Navegação entre páginas" },
-            { nome: "TanStack Query e Socket.IO", descricao: "Dados do servidor e tempo real" },
-            { nome: "Flutter e Dart", descricao: "Noções de apps mobile" },
+            { nome: "HTML", icone: siHtml5 },
+            { nome: "CSS", icone: siCss },
+            { nome: "JavaScript", icone: siJavascript },
+            { nome: "TypeScript", icone: siTypescript },
+            { nome: "React", icone: siReact },
+            { nome: "React Router", icone: siReactrouter },
+            { nome: "Tailwind CSS", icone: siTailwindcss },
+            { nome: "TanStack Query", icone: siReactquery },
+            { nome: "Socket.IO", icone: siSocketdotio },
+            { nome: "Flutter", icone: siFlutter },
+            { nome: "Dart", icone: siDart },
         ],
     },
     {
         titulo: "Back-end e dados",
         descricao: "APIs, regras de negócio e banco de dados",
         itens: [
-            { nome: "Node.js e Express", descricao: "APIs e rotas do servidor" },
-            { nome: "PostgreSQL e Prisma", descricao: "Banco de dados e modelagem" },
-            { nome: "APIs REST", descricao: "Comunicação entre sistemas" },
-            { nome: "Zod", descricao: "Validação de dados" },
-            { nome: "Python", descricao: "Automações" },
+            { nome: "Node.js", icone: siNodedotjs },
+            { nome: "Express", icone: siExpress },
+            { nome: "PostgreSQL", icone: siPostgresql },
+            { nome: "Prisma", icone: siPrisma },
+            { nome: "Zod", icone: siZod },
+            { nome: "APIs REST" },
+            { nome: "Python", icone: siPython },
         ],
     },
     {
         titulo: "IA e integrações",
         descricao: "Atendimento automático e conexão entre sistemas",
         itens: [
-            { nome: "Gemini API", descricao: "Atendente que entende pedidos em texto livre" },
-            { nome: "WhatsApp Cloud API", descricao: "Receber e enviar mensagens" },
+            { nome: "Gemini API", icone: siGooglegemini },
+            { nome: "WhatsApp Cloud API", icone: siWhatsapp },
         ],
     },
     {
         titulo: "Ferramentas",
         descricao: "Versionamento, testes e publicação",
         itens: [
-            { nome: "Git e GitHub", descricao: "Versionamento do código" },
-            { nome: "Vercel e Render", descricao: "Publicação de sites e APIs" },
-            { nome: "Playwright", descricao: "Testes de ponta a ponta" },
+            { nome: "Git", icone: siGit },
+            { nome: "GitHub", icone: siGithub },
+            { nome: "Vercel", icone: siVercel },
+            { nome: "Render", icone: siRender },
+            { nome: "Playwright" },
         ],
     },
 ];
 
+// Logos quase pretos (Express, GitHub, Vercel...) somem no tema escuro: esses usam a cor do texto
+function corDoLogo(hex: string): string {
+    const canal = (i: number) => {
+        const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+        return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    };
+    const luminancia = 0.2126 * canal(0) + 0.7152 * canal(2) + 0.0722 * canal(4);
+    return luminancia < 0.06 ? "currentColor" : `#${hex}`;
+}
+
+function Logo({ icone }: { icone: SimpleIcon }) {
+    return (
+        <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill={corDoLogo(icone.hex)}
+            aria-hidden="true"
+            className="shrink-0"
+        >
+            <path d={icone.path} />
+        </svg>
+    );
+}
+
 export function Tecnologias() {
     return (
         <div className="box-content mx-auto max-w-6xl px-4 sm:px-6 mt-16 sm:mt-24">
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-heading text-center">
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-heading text-balance">
                 Tecnologias
             </h2>
 
-            <div className="mt-10 grid gap-4 md:grid-cols-2">
+            {/* Uma linha por área: nome à esquerda, logos à direita. Sem buracos na grade. */}
+            <div className="mt-10 divide-y divide-border border-y border-border">
                 {areas.map((area) => (
                     <div
                         key={area.titulo}
-                        className="p-6 sm:p-8 rounded-xl border border-border bg-surface"
+                        className="grid gap-4 py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] md:gap-8"
                     >
-                        <h3 className="font-display text-xl font-semibold text-heading">
-                            {area.titulo}
-                        </h3>
-                        <p className="font-body text-sm text-text-tertiary mt-1">
-                            {area.descricao}
-                        </p>
+                        <div>
+                            <h3 className="font-display text-lg font-semibold text-heading">
+                                {area.titulo}
+                            </h3>
+                            <p className="font-body text-sm text-text-tertiary mt-1">
+                                {area.descricao}
+                            </p>
+                        </div>
 
-                        <ul className="mt-5 divide-y divide-border">
-                            {area.itens.map((item) => (
-                                <li
-                                    key={item.nome}
-                                    className="py-2.5 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4"
-                                >
-                                    <span className="font-body text-base text-heading">
+                        <div>
+                            <ul className="flex flex-wrap gap-2">
+                                {area.itens.map((item) => (
+                                    <li
+                                        key={item.nome}
+                                        translate="no"
+                                        className="inline-flex h-10 items-center gap-2 rounded-btn border border-border bg-surface px-3 font-body text-sm text-heading"
+                                    >
+                                        {item.icone && <Logo icone={item.icone} />}
                                         {item.nome}
-                                    </span>
-                                    <span className="font-body text-sm text-text-tertiary sm:text-right">
-                                        {item.descricao}
-                                    </span>
-                                </li>
-                            ))}
-                        </ul>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
                     </div>
                 ))}
             </div>

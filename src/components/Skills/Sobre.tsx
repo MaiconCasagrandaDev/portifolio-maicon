@@ -1,63 +1,26 @@
-const iconeProps = {
-    width: 22,
-    height: 22,
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 2,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-};
-
+// "Local" saiu daqui: a cidade já aparece no hero e no rodapé
 const fatos = [
-    {
-        rotulo: "Local",
-        valor: "Bento Gonçalves, RS",
-        icone: (
-            <svg {...iconeProps}>
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                <circle cx="12" cy="10" r="3" />
-            </svg>
-        ),
-    },
-    {
-        rotulo: "Formação",
-        valor: "Análise e Desenvolvimento de Sistemas, UCS",
-        icone: (
-            <svg {...iconeProps}>
-                <path d="M22 10 12 5 2 10l10 5 10-5z" />
-                <path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5" />
-            </svg>
-        ),
-    },
-    {
-        rotulo: "Disponibilidade",
-        valor: "Aberto a oportunidades na área de TI e a novos projetos",
-        icone: (
-            <svg {...iconeProps}>
-                <rect x="2" y="7" width="20" height="14" rx="2" />
-                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
-            </svg>
-        ),
-    },
+    { rotulo: "Formação", valor: "Análise e Desenvolvimento de Sistemas, UCS" },
+    { rotulo: "Experiência", valor: "Mais de 4 anos na indústria antes da programação" },
+    { rotulo: "Disponibilidade", valor: "Aberto a oportunidades na área de TI e a novos projetos" },
 ];
 
 export function Sobre() {
     return (
         <div className="box-content mx-auto max-w-6xl px-4 sm:px-6">
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-heading text-center">
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-heading text-balance">
                 Sobre mim
             </h2>
 
-            <div className="mt-10 grid gap-8 md:grid-cols-[3fr_2fr] items-start">
+            <div className="mt-10 grid gap-8 md:grid-cols-[3fr_2fr] md:gap-16 items-start">
                 <div className="space-y-4">
-                    <p className="font-body text-base sm:text-lg text-text-secondary leading-relaxed">
+                    <p className="font-body text-base sm:text-lg text-text-secondary leading-relaxed text-pretty">
                         Oi, eu sou o Maicon, de Bento Gonçalves (RS). Vim da indústria, onde
                         passei mais de quatro anos. Foi lá que aprendi a me comunicar, me organizar e
                         resolver problemas, e é isso que levo para o desenvolvimento.
                     </p>
 
-                    <p className="font-body text-base sm:text-lg text-text-secondary leading-relaxed">
+                    <p className="font-body text-base sm:text-lg text-text-secondary leading-relaxed text-pretty">
                         Construo interfaces com React e TypeScript e também desenvolvo APIs com
                         Node.js, Express, Prisma e PostgreSQL, como nos meus projetos de
                         agendamento e de atendimento pelo WhatsApp. Fiz ainda um jogo mobile em
@@ -65,20 +28,15 @@ export function Sobre() {
                     </p>
                 </div>
 
-                <ul className="space-y-3">
+                {/* Fatos em lista simples, separados por linhas finas, sem caixas */}
+                <dl className="divide-y divide-border border-y border-border">
                     {fatos.map((fato) => (
-                        <li
-                            key={fato.rotulo}
-                            className="flex items-start gap-4 p-4 rounded-xl border border-border bg-surface"
-                        >
-                            <span className="text-primary mt-0.5 shrink-0">{fato.icone}</span>
-                            <div>
-                                <p className="font-body text-sm text-text-tertiary">{fato.rotulo}</p>
-                                <p className="font-body text-base text-heading">{fato.valor}</p>
-                            </div>
-                        </li>
+                        <div key={fato.rotulo} className="py-4">
+                            <dt className="font-body text-sm text-text-tertiary">{fato.rotulo}</dt>
+                            <dd className="mt-1 font-body text-base text-heading">{fato.valor}</dd>
+                        </div>
                     ))}
-                </ul>
+                </dl>
             </div>
         </div>
     );
