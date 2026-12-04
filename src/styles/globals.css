@@ -217,6 +217,10 @@ body {
 .pulso-repetir {
   animation-iteration-count: infinite;
 }
+/* Fora da tela, para onde está (sem gastar processamento) */
+.pulso-pausado {
+  animation-play-state: paused;
+}
 .pulso-entrada {
   animation-name: pulso-entrada;
 }
