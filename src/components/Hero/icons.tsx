@@ -7,6 +7,7 @@ const props = {
   strokeWidth: 2,
   strokeLinecap: "round" as const,
   strokeLinejoin: "round" as const,
+  "aria-hidden": true,
 };
 
 export const IconGithub = () => (

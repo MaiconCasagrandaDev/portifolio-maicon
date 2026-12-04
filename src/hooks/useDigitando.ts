@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 type Opcoes = {
   velocidadeDigitar?: number;
@@ -6,6 +6,18 @@ type Opcoes = {
   pausaCompleta?: number;
   pausaApagado?: number;
 };
+
+const consultaMenosMovimento = "(prefers-reduced-motion: reduce)";
+
+function assinarMenosMovimento(aoMudar: () => void) {
+  const consulta = window.matchMedia(consultaMenosMovimento);
+  consulta.addEventListener("change", aoMudar);
+  return () => consulta.removeEventListener("change", aoMudar);
+}
+
+function querMenosMovimento() {
+  return window.matchMedia(consultaMenosMovimento).matches;
+}
 
 export function useDigitando(
   frases: string[],
@@ -16,11 +28,15 @@ export function useDigitando(
     pausaApagado = 400,
   }: Opcoes = {},
 ) {
+  const menosMovimento = useSyncExternalStore(assinarMenosMovimento, querMenosMovimento);
   const [indiceFrase, setIndiceFrase] = useState(0);
   const [tamanho, setTamanho] = useState(0);
   const [apagando, setApagando] = useState(false);
 
   useEffect(() => {
+    // Com "reduzir movimento" ligado no sistema, não anima
+    if (menosMovimento) return;
+
     const frase = frases[indiceFrase];
     let atraso: number;
     let proximoPasso: () => void;
@@ -45,6 +61,7 @@ export function useDigitando(
     const timer = setTimeout(proximoPasso, atraso);
     return () => clearTimeout(timer);
   }, [
+    menosMovimento,
     frases,
     indiceFrase,
     tamanho,
@@ -54,6 +71,9 @@ export function useDigitando(
     pausaCompleta,
     pausaApagado,
   ]);
+
+  // Sem animação: mostra a primeira frase inteira, parada
+  if (menosMovimento) return frases[0];
 
   return frases[indiceFrase].slice(0, tamanho);
 }

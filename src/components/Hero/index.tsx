@@ -40,24 +40,24 @@ export function Hero() {
   return (
     <section
       id="inicio"
-      className="relative isolate overflow-hidden flex flex-col sm:flex-row items-center gap-6 sm:gap-24 pt-28 pb-12 sm:py-0 min-h-screen px-6 sm:px-12 bg-surface text-center sm:text-left"
+      className="relative isolate overflow-hidden flex flex-col sm:flex-row items-center gap-6 sm:gap-24 pt-28 pb-12 sm:py-0 min-h-svh px-6 sm:px-12 bg-surface text-center sm:text-left"
     >
+      {/* Manchas de cor paradas e suaves: só dão um toque de cor ao fundo */}
       <div aria-hidden="true" className="manchas pointer-events-none absolute inset-0 -z-10">
-        <div className="mancha-a absolute -top-16 -left-16 w-72 h-72 sm:w-[28rem] sm:h-[28rem] rounded-full bg-primary/30 blur-3xl" />
-        <div className="mancha-b absolute -bottom-20 -right-10 w-72 h-72 sm:w-[30rem] sm:h-[30rem] rounded-full bg-accent/25 blur-3xl" />
-        <div className="mancha-c absolute top-1/3 right-1/3 w-56 h-56 sm:w-80 sm:h-80 rounded-full bg-primary/20 blur-3xl" />
+        <div className="absolute -top-16 -left-16 size-72 sm:size-112 rounded-full bg-primary/20 blur-3xl" />
+        <div className="absolute -bottom-20 -right-10 size-72 sm:size-120 rounded-full bg-accent/15 blur-3xl" />
+        <div className="absolute top-1/3 right-1/3 size-56 sm:size-80 rounded-full bg-primary/10 blur-3xl" />
       </div>
 
-      <div className="relative w-40 h-40 sm:w-64 sm:h-64 shrink-0">
-        <div aria-hidden="true" className="anel-luz absolute -inset-1 rounded-full" />
-        <div className="relative w-full h-full rounded-full overflow-hidden">
-          <img
-            src={minhaFoto}
-            alt="Foto de Maicon Casagranda"
-            className="w-full h-full object-cover"
-          />
-        </div>
-      </div>
+      <img
+        src={minhaFoto}
+        alt="Foto de Maicon Casagranda"
+        width={1024}
+        height={1024}
+        fetchPriority="high"
+        decoding="async"
+        className="size-40 sm:size-64 shrink-0 rounded-full border border-border object-cover"
+      />
 
       <div className="flex flex-col items-center sm:items-start gap-3 sm:gap-6">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-xs sm:text-sm font-body text-text-secondary">
@@ -68,8 +68,12 @@ export function Hero() {
           Maicon Casagranda
         </h1>
         <p className="font-body text-lg sm:text-xl text-text-secondary">
-          {textoDigitado}
-          <span className="animate-pulse">|</span>
+          {/* Leitor de tela lê a lista inteira uma vez, em vez das letras mudando */}
+          <span className="sr-only">{frases.join(", ")}</span>
+          <span aria-hidden="true">
+            {textoDigitado}
+            <span className="animate-pulse motion-reduce:animate-none">|</span>
+          </span>
         </p>
 
         <p className="font-body max-w-md mx-auto sm:mx-0 text-sm sm:text-base text-text-tertiary">
