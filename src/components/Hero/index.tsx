@@ -1,6 +1,31 @@
 import { useDigitando } from "../../hooks/useDigitando";
 import minhaFoto from "../../assets/images/minha-foto.jpeg";
-import { IconPin } from "./icons";
+import { IconPin, IconWhatsapp } from "./icons";
+
+const linkWhatsapp = `https://wa.me/5554996229897?text=${encodeURIComponent(
+  "Olá Maicon! Vi seu portfólio e gostaria de conversar."
+)}`;
+
+// Base comum aos dois botões: mesma altura, raio de 4px, hover que escurece e clique que afunda 1px
+const classeBotaoBase =
+  "group inline-flex h-12 items-center justify-center gap-2 rounded-btn border px-6 text-sm font-semibold transition-[background-color,border-color,transform] duration-150 active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:active:translate-y-0";
+
+const IconSeta = () => (
+  <svg
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    className="transition-transform duration-150 group-hover:translate-y-0.5 motion-reduce:transition-none"
+  >
+    <path d="M12 5v14M6 13l6 6 6-6" />
+  </svg>
+);
 
 const frases = [
   "Desenvolvedor web",
@@ -52,23 +77,18 @@ export function Hero() {
         </p>
 
         <div className="pt-2 sm:pt-4 mx-auto flex w-full max-w-xs flex-col gap-3 font-body sm:mx-0 sm:w-auto sm:max-w-none sm:flex-row">
-          <a
-            href="#servicos"
-            className="group inline-flex items-center justify-center gap-2 rounded-xl border border-transparent bg-primary px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primary/25 transition hover:-translate-y-0.5 hover:shadow-primary/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-          >
-            Ver soluções
-            <span
-              aria-hidden="true"
-              className="transition-transform group-hover:translate-y-0.5 motion-reduce:transition-none"
-            >
-              ↓
-            </span>
+          <a href="#servicos" className={`${classeBotaoBase} border-transparent bg-button text-white hover:bg-button-hover`}>
+            Ver serviços
+            <IconSeta />
           </a>
           <a
-            href="#contato"
-            className="inline-flex items-center justify-center rounded-xl border border-border bg-surface/60 px-6 py-3 text-sm font-semibold text-heading backdrop-blur transition hover:-translate-y-0.5 hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            href={linkWhatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${classeBotaoBase} border-border-alt text-heading hover:border-text-tertiary hover:bg-surface-alt`}
           >
-            Fale comigo
+            <IconWhatsapp />
+            Falar no WhatsApp
           </a>
         </div>
       </div>

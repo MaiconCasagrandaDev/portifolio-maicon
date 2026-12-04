@@ -29,6 +29,13 @@
   --color-link: hsl(221, 100%, 70%);
   --color-link-hover: hsl(221, 100%, 61%);
 
+  /* Fundo dos botões: mais escuro que o primary para o texto branco passar no contraste (≈5,8:1) */
+  --color-button: hsl(221, 85%, 50%);
+  --color-button-hover: hsl(221, 90%, 42%);
+
+  /* Raio único dos botões (gera a classe rounded-btn) */
+  --radius-btn: 4px;
+
   --color-error: hsl(0, 70%, 55%);
   --color-success: hsl(160, 70%, 50%);
   --color-warning: hsl(40, 95%, 58%);
