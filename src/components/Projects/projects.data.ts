@@ -1,5 +1,5 @@
-import agendaServicos from "../../assets/images/agendamento-manicure.webp";
-import agendaAdmin from "../../assets/images/agendamento-admin.webp";
+import agendaServicos from "../../assets/images/agenda-manicure-servicos.webp";
+import agendaHorario from "../../assets/images/agenda-manicure-horario.webp";
 import ghibliLista from "../../assets/images/visualizador-filmes-ghibli.webp";
 import ghibliDetalhes from "../../assets/images/visualizador-filmes-ghibli-detalhes.webp";
 import githubBusca from "../../assets/images/visualizador-perfil-github.webp";
@@ -64,9 +64,14 @@ export const projetos: Projeto[] = [
       "Prisma",
       "PostgreSQL",
     ],
-    imagens: [agendaServicos, agendaAdmin],
-    status: "desenvolvimento",
+    imagens: [agendaServicos, agendaHorario],
+    status: "online",
     links: [
+      {
+        rotulo: "Ver online",
+        url: "https://agenda-manicure-web-blond.vercel.app/",
+        destaque: true,
+      },
       {
         rotulo: "Front-end",
         url: "https://github.com/MaiconCasagrandaDev/agenda-manicure-web",
