@@ -13,8 +13,9 @@ const corDoTema = { dark: "#0d1016", light: "#e9edf1" };
 const classeFoco =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
-// Link do menu: apagado em repouso; a seção atual fica na cor do título com um traço azul embaixo
-const classeLink = `relative py-2 text-sm text-text-tertiary transition-colors hover:text-heading aria-[current=true]:text-heading after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-primary after:transition-transform aria-[current=true]:after:scale-x-100 motion-reduce:after:transition-none ${classeFoco}`;
+// Link do menu: apagado em repouso; a seção atual fica na cor do título com um traço azul embaixo.
+// 40px de altura para ficar fácil de clicar; o traço fica 8px abaixo do texto, como antes.
+const classeLink = `relative inline-flex h-10 items-center text-sm text-text-tertiary transition-colors hover:text-heading aria-[current=true]:text-heading after:absolute after:inset-x-0 after:bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-primary after:transition-transform aria-[current=true]:after:scale-x-100 motion-reduce:after:transition-none ${classeFoco}`;
 
 const classeBotao = `flex size-11 sm:size-10 items-center justify-center rounded-btn border border-border text-text-secondary transition-colors hover:border-text-tertiary hover:text-heading cursor-pointer ${classeFoco}`;
 
