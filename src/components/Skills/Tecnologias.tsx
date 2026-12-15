@@ -1,4 +1,4 @@
-import type { CSSProperties, PointerEvent } from "react";
+import { useEffect, useRef, type CSSProperties, type PointerEvent } from "react";
 import {
     siHtml5,
     siCss,
@@ -121,19 +121,95 @@ function Logo({ icone }: { icone: SimpleIcon | string }) {
 
 // As linhas da grade acendem perto do mouse (--gx e --gy, ver .grade-tec em globals.css)
 function acenderLinhas(e: PointerEvent<HTMLElement>) {
-    if (e.pointerType !== "mouse") return;
     const grade = e.currentTarget;
+    if (e.pointerType !== "mouse" || grade.classList.contains("rolagem")) return;
     const caixa = grade.getBoundingClientRect();
     grade.style.setProperty("--gx", `${e.clientX - caixa.left}px`);
     grade.style.setProperty("--gy", `${e.clientY - caixa.top}px`);
 }
 
 function apagarLinhas(e: PointerEvent<HTMLElement>) {
+    if (e.currentTarget.classList.contains("rolagem")) return;
     e.currentTarget.style.removeProperty("--gx");
     e.currentTarget.style.removeProperty("--gy");
 }
 
+// No celular (sem mouse) a mesma luz segue a rolagem: fica a 45% da altura da tela e desce pela grade
+// em zigue-zague entre as colunas. A célula por onde ela passa acende (.acesa) e apaga devagar, deixando rastro.
+// Parou de rolar, a luz para. Com "reduzir movimento" não roda.
+function useLuzDaRolagem() {
+    const ref = useRef<HTMLUListElement>(null);
+
+    useEffect(() => {
+        const grade = ref.current;
+        if (!grade) return;
+        const celulas = [...grade.children] as HTMLElement[];
+        const semMouse = window.matchMedia("(hover: none), (max-width: 767px)");
+        const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)");
+        let quadro = 0;
+
+        function apagar() {
+            grade!.style.removeProperty("--gx");
+            grade!.style.removeProperty("--gy");
+            celulas.forEach((c) => c.classList.remove("acesa"));
+        }
+
+        function posicionar() {
+            quadro = 0;
+            const caixa = grade!.getBoundingClientRect();
+            const y = window.innerHeight * 0.45 - caixa.top;
+            if (y < -150 || y > caixa.height + 150) return apagar();
+            const x = caixa.width * (0.5 + 0.38 * Math.sin(y / 95));
+            grade!.style.setProperty("--gx", `${x}px`);
+            grade!.style.setProperty("--gy", `${y}px`);
+            // Acende só a célula mais perto da luz, para sempre ter uma acesa enquanto ela passa
+            let maisPerto: HTMLElement | null = null;
+            let menor = Infinity;
+            for (const celula of celulas) {
+                const c = celula.getBoundingClientRect();
+                const d = Math.hypot(c.left - caixa.left + c.width / 2 - x, c.top - caixa.top + c.height / 2 - y);
+                if (d < menor) {
+                    menor = d;
+                    maisPerto = celula;
+                }
+            }
+            celulas.forEach((c) => c.classList.toggle("acesa", c === maisPerto && menor < 90));
+        }
+
+        function aoRolar() {
+            if (!quadro) quadro = requestAnimationFrame(posicionar);
+        }
+
+        function ligar() {
+            window.removeEventListener("scroll", aoRolar);
+            cancelAnimationFrame(quadro);
+            quadro = 0;
+            grade!.classList.remove("rolagem");
+            apagar();
+            if (reduzir.matches || !semMouse.matches) return;
+            grade!.classList.add("rolagem");
+            window.addEventListener("scroll", aoRolar, { passive: true });
+            aoRolar();
+        }
+
+        ligar();
+        semMouse.addEventListener("change", ligar);
+        reduzir.addEventListener("change", ligar);
+        return () => {
+            semMouse.removeEventListener("change", ligar);
+            reduzir.removeEventListener("change", ligar);
+            window.removeEventListener("scroll", aoRolar);
+            cancelAnimationFrame(quadro);
+            grade.classList.remove("rolagem");
+        };
+    }, []);
+
+    return ref;
+}
+
 export function Tecnologias() {
+    const gradeRef = useLuzDaRolagem();
+
     return (
         <div className="box-content mx-auto max-w-6xl px-4 sm:px-6 mt-16 sm:mt-24">
             <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
@@ -153,6 +229,7 @@ export function Tecnologias() {
             {/* Grade de logos: as linhas são o fundo aparecendo no gap de 1px entre as células.
                 A área aparece como comentário só na célula onde o grupo começa. */}
             <ul
+                ref={gradeRef}
                 onPointerMove={acenderLinhas}
                 onPointerLeave={apagarLinhas}
                 className="grade-tec mt-10 grid grid-cols-3 gap-px overflow-hidden rounded-card border border-border sm:grid-cols-4 lg:grid-cols-6"

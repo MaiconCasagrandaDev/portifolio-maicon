@@ -259,6 +259,36 @@ body {
     var(--color-border);
 }
 
+/* Celular: a luz segue a rolagem (JS põe .rolagem na grade e .acesa na célula onde a luz está).
+   A célula acende rápido (150ms) e apaga devagar (900ms), deixando um rastro. */
+.grade-tec.rolagem .luz-tec,
+.grade-tec.rolagem .luz-tec svg,
+.grade-tec.rolagem .luz-tec img,
+.grade-tec.rolagem .luz-tec span {
+  transition-duration: 900ms;
+}
+.grade-tec.rolagem .luz-tec.acesa {
+  background-color: var(--color-surface);
+}
+.grade-tec.rolagem .luz-tec.acesa svg {
+  fill: var(--marca);
+  transform: translateY(-2px);
+}
+.grade-tec.rolagem .luz-tec.acesa img {
+  filter: none;
+  opacity: 1;
+  transform: translateY(-2px);
+}
+.grade-tec.rolagem .luz-tec.acesa > span:last-child {
+  color: var(--color-heading);
+}
+.grade-tec.rolagem .luz-tec.acesa,
+.grade-tec.rolagem .luz-tec.acesa svg,
+.grade-tec.rolagem .luz-tec.acesa img,
+.grade-tec.rolagem .luz-tec.acesa > span:last-child {
+  transition-duration: 150ms;
+}
+
 /* Brilho suave dentro da célula, o mesmo dos cards (só o fundo, sem a borda) */
 .luz-tec::before {
   content: "";
