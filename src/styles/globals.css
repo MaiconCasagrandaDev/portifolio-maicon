@@ -151,9 +151,10 @@ body {
 }
 
 /* Palavras que acendem conforme a rolagem. O JS só muda --progresso (0 a 1) no container;
-   cada palavra calcula a própria opacidade pela sua posição (--i) no total (--total). */
+   cada palavra calcula a própria opacidade pela sua posição (--i) no total (--total).
+   Começam em 40% para o texto já dar para ler antes de acender. */
 .palavra {
-  opacity: clamp(0.2, calc(var(--progresso, 0) * var(--total) - var(--i) + 1), 1);
+  opacity: clamp(0.4, calc(var(--progresso, 0) * var(--total) - var(--i) + 1), 1);
   transition: opacity 150ms linear;
 }
 
@@ -202,6 +203,27 @@ body {
   .spotlight::before,
   .spotlight::after {
     display: none;
+  }
+}
+
+/* Cartão de código do Sobre: enquanto digita, cada linha começa escondida e o JS a revela.
+   No fim, um cursor azul pisca 4 vezes depois da última linha e para. */
+.digitando .cod {
+  clip-path: inset(0 100% 0 0);
+}
+.cursor-final::after {
+  content: "";
+  position: absolute;
+  top: 0.3em;
+  right: -0.65em;
+  width: 0.55em;
+  height: 1.15em;
+  background: var(--color-primary);
+  animation: piscar 1s steps(2) 4;
+}
+@keyframes piscar {
+  50% {
+    opacity: 0;
   }
 }
 
