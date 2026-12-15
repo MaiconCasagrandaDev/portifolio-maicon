@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, PointerEvent } from "react";
 import { useDigitando } from "../../hooks/useDigitando";
 import minhaFoto from "../../assets/images/minha-foto.jpeg";
 import { IconPin, IconWhatsapp } from "./icons";
@@ -26,6 +26,15 @@ const IconSeta = () => (
 // Atraso da entrada de cada item do hero, em sequência de 70ms
 const atraso = (ordem: number) => ({ "--atraso": `${ordem * 70}ms` }) as CSSProperties;
 
+// A luz da grade do fundo segue o mouse (--hx e --hy, ver .grade-hero-luz em globals.css)
+function moverLuz(e: PointerEvent<HTMLElement>) {
+  if (e.pointerType !== "mouse") return;
+  const hero = e.currentTarget;
+  const caixa = hero.getBoundingClientRect();
+  hero.style.setProperty("--hx", `${e.clientX - caixa.left}px`);
+  hero.style.setProperty("--hy", `${e.clientY - caixa.top}px`);
+}
+
 const frases = [
   "Desenvolvedor web",
   "Criador de sites e sistemas",
@@ -37,13 +46,18 @@ export function Hero() {
   const textoDigitado = useDigitando(frases);
 
   return (
-    <section id="inicio" className="relative isolate flex min-h-svh items-center overflow-hidden bg-surface pt-28 pb-16 md:pt-24 md:pb-12">
+    <section id="inicio" onPointerMove={moverLuz} className="group/hero relative isolate flex min-h-svh items-center overflow-hidden bg-surface pt-28 pb-16 md:pt-24 md:pb-12">
       {/* Manchas de cor paradas e suaves: só dão um toque de cor ao fundo */}
       <div aria-hidden="true" className="manchas pointer-events-none absolute inset-0 -z-10">
         <div className="absolute -top-16 -left-16 size-72 sm:size-112 rounded-full bg-primary/20 blur-3xl" />
         <div className="absolute -bottom-20 -right-10 size-72 sm:size-120 rounded-full bg-accent/15 blur-3xl" />
         <div className="absolute top-1/3 right-1/3 size-56 sm:size-80 rounded-full bg-primary/10 blur-3xl" />
       </div>
+
+      {/* Grade fina de fundo, sumindo nas bordas. No desktop as linhas perto do mouse acendem em azul,
+          como na grade de Tecnologias; no celular ela fica parada, só como textura. */}
+      <div aria-hidden="true" className="grade-hero pointer-events-none absolute inset-0 -z-10" />
+      <div aria-hidden="true" className="grade-hero-luz pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-300 group-hover/hero:opacity-100 motion-reduce:transition-none" />
 
       {/* Mesma largura do menu e das outras seções: texto à esquerda e foto à direita; no celular, tudo centralizado com a foto em cima */}
       <div className="box-content mx-auto grid w-full max-w-6xl items-center gap-6 text-center md:text-left px-4 sm:px-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:gap-14">
