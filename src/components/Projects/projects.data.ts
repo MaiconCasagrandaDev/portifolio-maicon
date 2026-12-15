@@ -17,6 +17,8 @@ export type Projeto = {
   tecnologias: string[];
   imagens?: string[];
   status?: "online" | "desenvolvimento";
+  // Projeto principal: card grande, deitado, ocupando a linha inteira no desktop
+  destaque?: boolean;
   links: { rotulo: string; url: string; destaque?: boolean }[];
 };
 
@@ -36,6 +38,7 @@ export const projetos: Projeto[] = [
     ],
     imagens: [atendenteCardapio, atendenteConversa],
     status: "online",
+    destaque: true,
     links: [
       {
         rotulo: "Testar conversa",
@@ -66,6 +69,7 @@ export const projetos: Projeto[] = [
     ],
     imagens: [agendaServicos, agendaHorario],
     status: "online",
+    destaque: true,
     links: [
       {
         rotulo: "Ver online",

@@ -3,7 +3,6 @@ import { useDigitando } from "../../hooks/useDigitando";
 import minhaFoto from "../../assets/images/minha-foto.jpeg";
 import { IconPin, IconWhatsapp } from "./icons";
 import { classeBotaoPrimario, classeBotaoSecundario, linkWhatsapp } from "../ui/botao";
-import { projetos } from "../Projects/projects.data";
 
 const whatsappHero = linkWhatsapp("Olá Maicon! Vi seu portfólio e gostaria de conversar.");
 
@@ -26,9 +25,6 @@ const IconSeta = () => (
 
 // Atraso da entrada de cada item do hero, em sequência de 70ms
 const atraso = (ordem: number) => ({ "--atraso": `${ordem * 70}ms` }) as CSSProperties;
-
-// Quantos projetos estão no ar: o texto do hero acompanha a lista de projetos sozinho
-const projetosOnline = projetos.filter((p) => p.status === "online").length;
 
 const frases = [
   "Desenvolvedor web",
@@ -91,8 +87,7 @@ export function Hero() {
             style={atraso(4)}
             className="entrada mt-5 max-w-md md:max-w-lg font-body text-base sm:text-lg text-text-secondary text-pretty"
           >
-            Crio sites, sistemas e atendentes virtuais com IA para pequenos negócios.{" "}
-            {projetosOnline} deles já estão no ar para você testar.
+            Crio sites, sistemas e atendentes virtuais com IA para pequenos negócios.
           </p>
 
           <div
