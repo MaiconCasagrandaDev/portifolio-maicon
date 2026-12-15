@@ -3,6 +3,7 @@ import { useDigitando } from "../../hooks/useDigitando";
 import minhaFoto from "../../assets/images/minha-foto.jpeg";
 import { IconPin, IconWhatsapp } from "./icons";
 import { classeBotaoPrimario, classeBotaoSecundario, linkWhatsapp } from "../ui/botao";
+import { projetos } from "../Projects/projects.data";
 
 const whatsappHero = linkWhatsapp("Olá Maicon! Vi seu portfólio e gostaria de conversar.");
 
@@ -26,6 +27,9 @@ const IconSeta = () => (
 // Atraso da entrada de cada item do hero, em sequência de 70ms
 const atraso = (ordem: number) => ({ "--atraso": `${ordem * 70}ms` }) as CSSProperties;
 
+// Quantos projetos estão no ar: o texto do hero acompanha a lista de projetos sozinho
+const projetosOnline = projetos.filter((p) => p.status === "online").length;
+
 const frases = [
   "Desenvolvedor web",
   "Criador de sites e sistemas",
@@ -37,10 +41,7 @@ export function Hero() {
   const textoDigitado = useDigitando(frases);
 
   return (
-    <section
-      id="inicio"
-      className="relative isolate overflow-hidden flex flex-col sm:flex-row items-center gap-6 sm:gap-24 pt-28 pb-12 sm:py-0 min-h-svh px-6 sm:px-12 bg-surface text-center sm:text-left"
-    >
+    <section id="inicio" className="relative isolate flex min-h-svh items-center overflow-hidden bg-surface pt-28 pb-16 md:pt-24 md:pb-12">
       {/* Manchas de cor paradas e suaves: só dão um toque de cor ao fundo */}
       <div aria-hidden="true" className="manchas pointer-events-none absolute inset-0 -z-10">
         <div className="absolute -top-16 -left-16 size-72 sm:size-112 rounded-full bg-primary/20 blur-3xl" />
@@ -48,52 +49,70 @@ export function Hero() {
         <div className="absolute top-1/3 right-1/3 size-56 sm:size-80 rounded-full bg-primary/10 blur-3xl" />
       </div>
 
-      <img
-        src={minhaFoto}
-        alt="Foto de Maicon Casagranda"
-        width={1024}
-        height={1024}
-        fetchPriority="high"
-        decoding="async"
-        className="entrada size-40 sm:size-64 shrink-0 rounded-full border border-border object-cover"
-      />
+      {/* Mesma largura do menu e das outras seções: texto à esquerda e foto à direita; no celular, tudo centralizado com a foto em cima */}
+      <div className="box-content mx-auto grid w-full max-w-6xl items-center gap-6 text-center md:text-left px-4 sm:px-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:gap-14">
+        {/* Anel da foto: padding com fundo azul por dentro da borda, para não passar da linha do conteúdo */}
+        <img
+          src={minhaFoto}
+          alt="Foto de Maicon Casagranda"
+          width={1024}
+          height={1024}
+          fetchPriority="high"
+          decoding="async"
+          style={atraso(1)}
+          className="entrada size-40 sm:size-48 justify-self-center md:order-last md:size-auto md:w-full md:max-w-100 md:justify-self-end aspect-square rounded-full border border-border bg-primary/8 p-1.5 md:p-2.5 object-cover"
+        />
 
-      {/* Itens entram em sequência, 70ms um depois do outro */}
-      <div className="flex flex-col items-center sm:items-start gap-3 sm:gap-6">
-        <span style={atraso(1)} className="entrada inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-xs sm:text-sm font-body text-text-secondary">
-          <IconPin />
-          Bento Gonçalves, RS
-        </span>
-        <h1 style={atraso(2)} className="entrada font-display text-3xl sm:text-5xl font-semibold text-heading">
-          Maicon Casagranda
-        </h1>
-        <p style={atraso(3)} className="entrada font-body text-lg sm:text-xl text-text-secondary">
-          {/* Leitor de tela lê a lista inteira uma vez, em vez das letras mudando */}
-          <span className="sr-only">{frases.join(", ")}</span>
-          <span aria-hidden="true">
-            {textoDigitado}
-            <span className="animate-pulse motion-reduce:animate-none">|</span>
-          </span>
-        </p>
-
-        <p style={atraso(4)} className="entrada font-body max-w-md mx-auto sm:mx-0 text-sm sm:text-base text-text-tertiary">
-          Crio sites, sistemas e atendentes virtuais com IA para pequenos negócios.
-        </p>
-
-        <div style={atraso(5)} className="entrada pt-2 sm:pt-4 mx-auto flex w-full max-w-xs flex-col gap-3 font-body sm:mx-0 sm:w-auto sm:max-w-none sm:flex-row">
-          <a href="#servicos" className={classeBotaoPrimario}>
-            Ver serviços
-            <IconSeta />
-          </a>
-          <a
-            href={whatsappHero}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={classeBotaoSecundario}
+        {/* Itens entram em sequência, 70ms um depois do outro */}
+        <div className="flex flex-col items-center md:items-start">
+          <p
+            style={atraso(1)}
+            className="entrada inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 font-body text-xs sm:text-sm text-text-secondary md:rounded-none md:border-0 md:p-0 md:text-text-tertiary"
           >
-            <IconWhatsapp />
-            Falar no WhatsApp
-          </a>
+            <IconPin />
+            Bento Gonçalves, RS
+          </p>
+          <h1
+            style={atraso(2)}
+            className="entrada mt-4 font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-heading"
+          >
+            Maicon Casagranda
+          </h1>
+          <p style={atraso(3)} className="entrada mt-3 font-body text-lg sm:text-xl text-text-secondary">
+            {/* Leitor de tela lê a lista inteira uma vez, em vez das letras mudando */}
+            <span className="sr-only">{frases.join(", ")}</span>
+            <span aria-hidden="true">
+              {textoDigitado}
+              <span className="animate-pulse motion-reduce:animate-none">|</span>
+            </span>
+          </p>
+
+          <p
+            style={atraso(4)}
+            className="entrada mt-5 max-w-md md:max-w-lg font-body text-base sm:text-lg text-text-secondary text-pretty"
+          >
+            Crio sites, sistemas e atendentes virtuais com IA para pequenos negócios.{" "}
+            {projetosOnline} deles já estão no ar para você testar.
+          </p>
+
+          <div
+            style={atraso(5)}
+            className="entrada mt-8 flex w-full max-w-xs flex-col gap-3 font-body sm:w-auto sm:max-w-none sm:flex-row"
+          >
+            <a href="#servicos" className={classeBotaoPrimario}>
+              Ver serviços
+              <IconSeta />
+            </a>
+            <a
+              href={whatsappHero}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={classeBotaoSecundario}
+            >
+              <IconWhatsapp />
+              Falar no WhatsApp
+            </a>
+          </div>
         </div>
       </div>
     </section>

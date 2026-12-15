@@ -30,7 +30,8 @@ export function useDigitando(
 ) {
   const menosMovimento = useSyncExternalStore(assinarMenosMovimento, querMenosMovimento);
   const [indiceFrase, setIndiceFrase] = useState(0);
-  const [tamanho, setTamanho] = useState(0);
+  // Começa com a primeira frase inteira: quem chega lê a frase completa antes de ela apagar
+  const [tamanho, setTamanho] = useState(() => frases[0].length);
   const [apagando, setApagando] = useState(false);
 
   useEffect(() => {
