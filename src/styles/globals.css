@@ -206,6 +206,42 @@ body {
   }
 }
 
+/* Grade de Tecnologias: as linhas são o fundo da grade aparecendo no gap de 1px.
+   Perto do mouse (--gx e --gy vêm do JS) esse fundo fica azul, e as linhas acendem. */
+.grade-tec {
+  background:
+    radial-gradient(
+      320px circle at var(--gx, -999px) var(--gy, -999px),
+      var(--color-primary),
+      color-mix(in oklab, var(--color-primary) 45%, transparent) 35%,
+      transparent 70%
+    ),
+    var(--color-border);
+}
+
+/* Brilho suave dentro da célula, o mesmo dos cards (só o fundo, sem a borda) */
+.luz-tec::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+  background: radial-gradient(
+    220px circle at var(--x, 50%) var(--y, 50%),
+    color-mix(in oklab, var(--color-primary) 12%, transparent),
+    transparent 70%
+  );
+}
+.luz-tec:hover::before {
+  opacity: 1;
+}
+@media (hover: none) {
+  .luz-tec::before {
+    display: none;
+  }
+}
+
 /* Cartão de código do Sobre: enquanto digita, cada linha começa escondida e o JS a revela.
    No fim, um cursor azul pisca 4 vezes depois da última linha e para. */
 .digitando .cod {

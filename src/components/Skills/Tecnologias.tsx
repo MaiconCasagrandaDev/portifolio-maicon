@@ -1,3 +1,4 @@
+import type { CSSProperties, PointerEvent } from "react";
 import {
     siHtml5,
     siCss,
@@ -24,13 +25,16 @@ import {
     siRender,
     type SimpleIcon,
 } from "simple-icons";
+import logoPlaywright from "../../assets/icons/playwright.svg";
+import { seguirMouse } from "../ui/spotlight";
 
-type Tecnologia = { nome: string; icone?: SimpleIcon };
+// O simple-icons não tem o Playwright: ele usa o logo oficial colorido (devicon) como imagem
+type Tecnologia = { nome: string; icone: SimpleIcon | string };
 
-const areas: { titulo: string; descricao: string; itens: Tecnologia[] }[] = [
+// 24 tecnologias: fecha certinho em 3, 4 e 6 colunas, sem célula vazia no fim da grade
+const areas: { area: string; itens: Tecnologia[] }[] = [
     {
-        titulo: "Front-end",
-        descricao: "Interfaces rápidas e responsivas",
+        area: "front-end",
         itens: [
             { nome: "HTML", icone: siHtml5 },
             { nome: "CSS", icone: siCss },
@@ -46,38 +50,36 @@ const areas: { titulo: string; descricao: string; itens: Tecnologia[] }[] = [
         ],
     },
     {
-        titulo: "Back-end e dados",
-        descricao: "APIs, regras de negócio e banco de dados",
+        area: "back-end",
         itens: [
             { nome: "Node.js", icone: siNodedotjs },
             { nome: "Express", icone: siExpress },
             { nome: "PostgreSQL", icone: siPostgresql },
             { nome: "Prisma", icone: siPrisma },
             { nome: "Zod", icone: siZod },
-            { nome: "APIs REST" },
             { nome: "Python", icone: siPython },
         ],
     },
     {
-        titulo: "IA e integrações",
-        descricao: "Atendimento automático e conexão entre sistemas",
+        area: "ia",
         itens: [
             { nome: "Gemini API", icone: siGooglegemini },
             { nome: "WhatsApp Cloud API", icone: siWhatsapp },
         ],
     },
     {
-        titulo: "Ferramentas",
-        descricao: "Versionamento, testes e publicação",
+        area: "ferramentas",
         itens: [
             { nome: "Git", icone: siGit },
             { nome: "GitHub", icone: siGithub },
             { nome: "Vercel", icone: siVercel },
             { nome: "Render", icone: siRender },
-            { nome: "Playwright" },
+            { nome: "Playwright", icone: logoPlaywright },
         ],
     },
 ];
+
+const total = areas.reduce((soma, a) => soma + a.itens.length, 0);
 
 // Logos quase pretos (Express, GitHub, Vercel...) somem no tema escuro: esses usam a cor do texto
 function corDoLogo(hex: string): string {
@@ -89,61 +91,93 @@ function corDoLogo(hex: string): string {
     return luminancia < 0.06 ? "currentColor" : `#${hex}`;
 }
 
-function Logo({ icone }: { icone: SimpleIcon }) {
+// Cinza parado; a cor da marca aparece no hover (ou no toque) e o logo sobe 2px
+const classeLogo =
+    "size-6 sm:size-7.5 transition-[fill,filter,opacity,transform] duration-200 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0";
+
+function Logo({ icone }: { icone: SimpleIcon | string }) {
+    if (typeof icone === "string") {
+        return (
+            <img
+                src={icone}
+                alt=""
+                width={30}
+                height={30}
+                className={`${classeLogo} opacity-75 grayscale group-hover:opacity-100 group-hover:grayscale-0`}
+            />
+        );
+    }
     return (
         <svg
             viewBox="0 0 24 24"
-            width="18"
-            height="18"
-            fill={corDoLogo(icone.hex)}
             aria-hidden="true"
-            className="shrink-0"
+            style={{ "--marca": corDoLogo(icone.hex) } as CSSProperties}
+            className={`${classeLogo} fill-text-tertiary group-hover:fill-(--marca)`}
         >
             <path d={icone.path} />
         </svg>
     );
 }
 
+// As linhas da grade acendem perto do mouse (--gx e --gy, ver .grade-tec em globals.css)
+function acenderLinhas(e: PointerEvent<HTMLElement>) {
+    if (e.pointerType !== "mouse") return;
+    const grade = e.currentTarget;
+    const caixa = grade.getBoundingClientRect();
+    grade.style.setProperty("--gx", `${e.clientX - caixa.left}px`);
+    grade.style.setProperty("--gy", `${e.clientY - caixa.top}px`);
+}
+
+function apagarLinhas(e: PointerEvent<HTMLElement>) {
+    e.currentTarget.style.removeProperty("--gx");
+    e.currentTarget.style.removeProperty("--gy");
+}
+
 export function Tecnologias() {
     return (
         <div className="box-content mx-auto max-w-6xl px-4 sm:px-6 mt-16 sm:mt-24">
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-heading text-balance">
-                Tecnologias
-            </h2>
-
-            {/* Uma linha por área: nome à esquerda, logos à direita. Sem buracos na grade. */}
-            <div className="mt-10 divide-y divide-border border-y border-border">
-                {areas.map((area) => (
-                    <div
-                        key={area.titulo}
-                        className="grid gap-4 py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] md:gap-8"
-                    >
-                        <div>
-                            <h3 className="font-display text-lg font-semibold text-heading">
-                                {area.titulo}
-                            </h3>
-                            <p className="font-body text-sm text-text-tertiary mt-1">
-                                {area.descricao}
-                            </p>
-                        </div>
-
-                        <div>
-                            <ul className="flex flex-wrap gap-2">
-                                {area.itens.map((item) => (
-                                    <li
-                                        key={item.nome}
-                                        translate="no"
-                                        className="inline-flex h-10 items-center gap-2 rounded-btn border border-border bg-surface px-3 font-body text-sm text-heading transition-[transform,border-color] duration-150 hover:-translate-y-0.5 hover:border-text-tertiary motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-                                    >
-                                        {item.icone && <Logo icone={item.icone} />}
-                                        {item.nome}
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    </div>
-                ))}
+            <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
+                <div>
+                    <h2 className="font-display text-3xl sm:text-4xl font-semibold text-heading text-balance">
+                        Tecnologias
+                    </h2>
+                    <p className="mt-2 font-body text-base text-text-tertiary">
+                        O que uso nos projetos, da interface ao deploy.
+                    </p>
+                </div>
+                <p className="pb-0.5 font-mono text-[13px] text-text-tertiary">
+                    {total} tecnologias · {areas.length} áreas
+                </p>
             </div>
+
+            {/* Grade de logos: as linhas são o fundo aparecendo no gap de 1px entre as células.
+                A área aparece como comentário só na célula onde o grupo começa. */}
+            <ul
+                onPointerMove={acenderLinhas}
+                onPointerLeave={apagarLinhas}
+                className="grade-tec mt-10 grid grid-cols-3 gap-px overflow-hidden rounded-card border border-border sm:grid-cols-4 lg:grid-cols-6"
+            >
+                {areas.flatMap(({ area, itens }) =>
+                    itens.map((item, i) => (
+                        <li
+                            key={item.nome}
+                            translate="no"
+                            onPointerMove={seguirMouse}
+                            className="luz-tec group relative flex h-24 flex-col items-center justify-center gap-2.5 bg-background px-1.5 pt-5.5 pb-2.5 transition-colors duration-200 hover:bg-surface motion-reduce:transition-none sm:h-29 sm:gap-3 sm:px-2 sm:pt-6.5 sm:pb-3 lg:h-32"
+                        >
+                            {i === 0 && (
+                                <span className="absolute top-2 left-2 whitespace-nowrap font-mono text-[10px] text-text-tertiary/70 sm:left-2.5 sm:text-[11px]">
+                                    {"// "}{area}
+                                </span>
+                            )}
+                            <Logo icone={item.icone} />
+                            <span className="text-center font-body text-[12.5px] leading-tight text-text-secondary transition-colors duration-200 group-hover:text-heading sm:text-sm">
+                                {item.nome}
+                            </span>
+                        </li>
+                    )),
+                )}
+            </ul>
         </div>
     );
 }
