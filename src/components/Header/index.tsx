@@ -83,7 +83,7 @@ function Header() {
         <a
           href="#inicio"
           onClick={() => setMenuAberto(false)}
-          className={`font-display text-base font-semibold text-heading ${classeFoco}`}
+          className={`inline-flex min-h-11 items-center font-display text-base font-semibold text-heading ${classeFoco}`}
         >
           Maicon Casagranda
         </a>

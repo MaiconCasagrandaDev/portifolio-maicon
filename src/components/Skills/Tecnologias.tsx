@@ -243,8 +243,8 @@ export function Tecnologias() {
                             className="luz-tec group relative flex h-24 flex-col items-center justify-center gap-2.5 bg-background px-1.5 pt-5.5 pb-2.5 transition-colors duration-200 hover:bg-surface motion-reduce:transition-none sm:h-29 sm:gap-3 sm:px-2 sm:pt-6.5 sm:pb-3 lg:h-32"
                         >
                             {i === 0 && (
-                                <span className="absolute top-2 left-2 whitespace-nowrap font-mono text-[10px] text-text-tertiary/70 sm:left-2.5 sm:text-[11px]">
-                                    {"// "}{area}
+                                <span className="absolute top-2 left-2 whitespace-nowrap font-mono text-[10px] text-text-tertiary sm:left-2.5 sm:text-[11px]">
+                                    <span aria-hidden="true">{"// "}</span>{area}
                                 </span>
                             )}
                             <Logo icone={item.icone} />

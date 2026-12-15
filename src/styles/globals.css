@@ -131,6 +131,14 @@
   src: url("../assets/fonts/IBMPlexMono-Medium.woff2") format("woff2");
 }
 
+/* O menu fixo tem 64px: ao navegar pelo teclado, o item focado para abaixo dele, sem ficar escondido.
+   touch-action tira a espera do toque duplo; o destaque azul do toque no Android sai porque links e cards já têm o próprio feedback. */
+html {
+  scroll-padding-top: 5rem;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
   background-color: var(--color-background);
   color: var(--color-text);
@@ -152,9 +160,9 @@ body {
 
 /* Palavras que acendem conforme a rolagem. O JS só muda --progresso (0 a 1) no container;
    cada palavra calcula a própria opacidade pela sua posição (--i) no total (--total).
-   Começam em 40% para o texto já dar para ler antes de acender. */
+   Mesmo apagado o texto passa no contraste de 4,5:1: começa em 60% no tema escuro e 80% no claro. */
 .palavra {
-  opacity: clamp(0.4, calc(var(--progresso, 0) * var(--total) - var(--i) + 1), 1);
+  opacity: clamp(var(--palavra-minimo, 0.6), calc(var(--progresso, 0) * var(--total) - var(--i) + 1), 1);
   transition: opacity 150ms linear;
 }
 
@@ -342,8 +350,9 @@ body {
   animation-timing-function: ease-in-out;
   animation-fill-mode: both;
 }
+/* Roda 3 vezes e para: movimento automático com mais de 5s pediria um botão de pausa */
 .pulso-repetir {
-  animation-iteration-count: infinite;
+  animation-iteration-count: 3;
 }
 /* Fora da tela, para onde está (sem gastar processamento) */
 .pulso-pausado {
@@ -389,6 +398,10 @@ body {
     opacity: 1;
     transition: none;
   }
+}
+
+[data-theme="light"] {
+  --palavra-minimo: 0.8;
 }
 
 [data-theme="light"] .manchas {

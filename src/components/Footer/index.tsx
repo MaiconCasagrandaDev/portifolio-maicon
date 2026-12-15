@@ -165,7 +165,8 @@ function CardCanal({ canal }: { canal: Canal }) {
         >
           <span className="sr-only md:not-sr-only md:inline-flex md:min-h-9 md:items-center">{canal.acao}</span>
           <span className="sr-only">
-            {canal.email ? ` para ${email}` : ` (${canal.valor})`} (abre em nova aba)
+            {/* O e-mail abre o Gmail numa aba no computador, mas o app de e-mail no celular: sem "nova aba" */}
+            {canal.email ? ` para ${email}` : ` (${canal.valor}) (abre em nova aba)`}
           </span>
         </a>
         <span className="hidden md:flex md:items-center">

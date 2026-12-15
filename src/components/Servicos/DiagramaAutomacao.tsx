@@ -10,8 +10,8 @@ const saidas = [
 const caminhoEntrada = "M112 100H152";
 const caminhoSaida = (y: number) => `M248 100C268 100 268 ${y + 16} 288 ${y + 16}`;
 
-// Um pedido entra, a automação distribui. Pulsos de luz correm pelas linhas em loop
-// enquanto o card está na tela (no celular também); fora da tela a animação pausa.
+// Um pedido entra, a automação distribui. Pulsos de luz correm pelas linhas 3 vezes quando o card
+// aparece na tela (no celular também) e param; se o card sai da tela antes do fim, a animação pausa.
 export function DiagramaAutomacao() {
   const [naTela, setNaTela] = useState(false);
 
