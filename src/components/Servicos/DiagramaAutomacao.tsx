@@ -1,8 +1,6 @@
 import { useState } from "react";
 import { useCardAtivo } from "./useCardAtivo";
 
-// TODO: provisório. Este diagrama ocupa o lugar de um projeto real de agenda/automação.
-
 const saidas = [
   { y: 28, texto: "Aviso" },
   { y: 84, texto: "Lembrete" },

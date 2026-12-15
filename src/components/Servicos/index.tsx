@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import imagemSite from "../../assets/images/landing-colono-burger.webp";
 import imagemAtendente from "../../assets/images/atendente-conversa-painel.webp";
+import imagemAgenda from "../../assets/images/agenda-manicure-celular-painel.webp";
 import { IconWhatsapp } from "../Hero/icons";
 import { classeBotaoPrimario, linkWhatsapp } from "../ui/botao";
 import { IconeLinkExterno } from "../ui/icones";
@@ -13,6 +14,8 @@ type Servico = {
   visual: ReactNode;
   // Com link, o card inteiro vira clicável e mostra "Ver exemplo"
   link?: string;
+  // Card sem exemplo online: o link abre o WhatsApp com esta chamada no lugar de "Ver exemplo"
+  whatsapp?: string;
 };
 
 const servicos: Servico[] = [
@@ -50,12 +53,29 @@ const servicos: Servico[] = [
       />
     ),
   },
-  // TODO: provisório. Trocar o diagrama por um projeto real de agenda/automação
-  // (uma imagem em `visual` e o `link` do projeto, como nos cards acima) quando ele existir.
   {
-    titulo: "Agenda e automações",
+    titulo: "Agendamento online",
+    descricao:
+      "Seu cliente escolhe o serviço e o horário pelo celular, e você confirma tudo em um painel.",
+    link: "https://agenda-manicure-web-blond.vercel.app/",
+    visual: (
+      <img
+        src={imagemAgenda}
+        alt="Escolha do serviço e do horário no celular, e a agenda da profissional no painel"
+        width={800}
+        height={400}
+        loading="lazy"
+        decoding="async"
+        className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+      />
+    ),
+  },
+  {
+    titulo: "Automações",
     descricao:
       "Avisos de pedido, lembretes e relatórios automáticos para você perder menos tempo com tarefas repetidas.",
+    link: linkWhatsapp("Olá Maicon! Vi seu portfólio e quero automatizar tarefas do meu negócio."),
+    whatsapp: "Pedir uma automação",
     visual: (
       <div className="h-full w-full p-3">
         <DiagramaAutomacao />
@@ -80,7 +100,7 @@ export default function Servicos() {
         Faço soluções sob medida para pequenos negócios. Veja o que posso criar para você:
       </p>
 
-      <div className="mt-10 grid gap-4 md:grid-cols-3">
+      <div className="mt-10 grid gap-4 md:grid-cols-2">
         {servicos.map((s) => (
           <article
             key={s.titulo}
@@ -111,11 +131,23 @@ export default function Servicos() {
                 rel="noopener noreferrer"
                 className="flex items-center justify-between border-t border-border px-5 py-3 font-body text-sm font-medium text-link focus-visible:outline-none after:absolute after:inset-0"
               >
-                <span>
-                  Ver exemplo
-                  <span className="sr-only"> de {s.titulo.toLowerCase()} (abre em nova aba)</span>
-                </span>
-                <IconeLinkExterno />
+                {s.whatsapp ? (
+                  <>
+                    <span>
+                      {s.whatsapp}
+                      <span className="sr-only"> pelo WhatsApp (abre em nova aba)</span>
+                    </span>
+                    <IconWhatsapp />
+                  </>
+                ) : (
+                  <>
+                    <span>
+                      Ver exemplo
+                      <span className="sr-only"> de {s.titulo.toLowerCase()} (abre em nova aba)</span>
+                    </span>
+                    <IconeLinkExterno />
+                  </>
+                )}
               </a>
             )}
           </article>
